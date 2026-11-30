@@ -2588,7 +2588,7 @@ html, body { overflow-x: clip; }
 .floating-member .member-board-content::after {
     content: 'Ismerd meg →';
     position: absolute;
-    bottom: 10px;
+    bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Nunito', sans-serif;
@@ -4861,7 +4861,7 @@ document.addEventListener('DOMContentLoaded', function() {
     moreBtn.addEventListener('click', function() {
         expanded = !expanded;
         document.getElementById('popup-expanded').classList.toggle('shown', expanded);
-        moreBtn.textContent = expanded ? 'Kevesebb megjelenítése ↑' : 'Tovább olvasom →';
+        moreBtn.textContent = expanded ? 'Kevesebb megjelenítése ↑' : 'További részletek ↓';
         if (expanded) {
             document.getElementById('popup-expanded').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
