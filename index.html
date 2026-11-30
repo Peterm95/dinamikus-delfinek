@@ -2399,6 +2399,219 @@ html, body { overflow-x: clip; }
     .step-big svg { height: 84px; }
     .step-big svg path { stroke-width: 3; }
 
+        /* ═══════════ OKTATÓ BEMUTATKOZÓ BUBORÉK (HOVER CARD) ═══════════ */
+.member-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(6, 30, 80, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: popupFadeIn 0.25s ease;
+}
+.member-popup-overlay.active {
+    display: flex;
+}
+@keyframes popupFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.member-popup-card {
+    background: #fff;
+    border-radius: 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 30px 70px rgba(6, 30, 80, 0.22);
+    overflow: hidden;
+    animation: popupSlideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+@keyframes popupSlideUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.member-popup-header {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%);
+    padding: 28px 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+}
+.member-popup-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.3);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.member-popup-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.member-popup-identity {
+    flex: 1;
+    min-width: 0;
+}
+.member-popup-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    margin: 0 0 4px;
+    line-height: 1.1;
+}
+.member-popup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(245, 196, 0, 0.18);
+    border: 1px solid rgba(245, 196, 0, 0.45);
+    color: var(--yellow);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.4px;
+}
+.member-popup-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 18px;
+    line-height: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.member-popup-close:hover {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+}
+
+.member-popup-body {
+    padding: 24px 24px 16px;
+}
+.member-popup-short {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0 0 14px;
+}
+.member-popup-expanded {
+    display: none;
+    font-size: 14.5px;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0 0 14px;
+    animation: popupFadeIn 0.25s ease;
+}
+.member-popup-expanded.shown {
+    display: block;
+}
+
+.member-popup-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+.member-popup-tag {
+    background: var(--sky-lt);
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+}
+
+.member-popup-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 24px 20px;
+    border-top: 1px solid #f1f5f9;
+}
+.member-popup-more-btn {
+    background: none;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    font-family: 'Baloo 2', cursive;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+.member-popup-more-btn:hover {
+    background: var(--navy);
+    color: #fff;
+}
+.member-popup-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--yellow);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* Trigger cursor jelzés a lebegő kártyákon */
+.floating-member {
+    cursor: pointer;
+}
+.floating-member .member-board-content::after {
+    content: 'Ismerd meg →';
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Nunito', sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--sky);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+.floating-member:hover .member-board-content::after {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .member-popup-card { border-radius: 24px; }
+    .member-popup-header { padding: 22px 18px 18px; gap: 14px; }
+    .member-popup-avatar { width: 60px; height: 60px; }
+    .member-popup-name { font-size: 19px; }
+    .member-popup-body { padding: 20px 18px 12px; }
+    .member-popup-footer { padding: 12px 18px 18px; }
+}
 
 
 
@@ -2625,7 +2838,7 @@ html, body { overflow-x: clip; }
             </div>
             <div class="member-details">
                 <h4>Bözsi néni</h4>
-                <span>MÚSZ Licence</span>
+                <span>Vezetőoktató</span>
             </div>
         </div>
     </div>
@@ -2642,7 +2855,7 @@ html, body { overflow-x: clip; }
             </div>
             <div class="member-details">
                 <h4>Eszti néni</h4>
-                <span>MÚSZ Licence</span>
+                <span>Okató</span>
             </div>
         </div>
     </div>
@@ -2659,7 +2872,7 @@ html, body { overflow-x: clip; }
             </div>
             <div class="member-details">
                 <h4>Fáni néni</h4>
-                <span>MÚSZ Licence</span>
+                <span>Oktató</span>
             </div>
         </div>
     </div>
@@ -4551,5 +4764,136 @@ document.addEventListener('DOMContentLoaded', function() {
     update();
 })();
 </script>
+    <!-- ═══════════ OKTATÓ BEMUTATKOZÓ POPUP ═══════════ -->
+<div class="member-popup-overlay" id="member-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-name">
+    <div class="member-popup-card" id="member-popup-card">
+        <div class="member-popup-header" id="popup-header">
+            <div class="member-popup-avatar">
+                <img id="popup-avatar" src="" alt="">
+            </div>
+            <div class="member-popup-identity">
+                <h3 class="member-popup-name" id="popup-name">–</h3>
+                <span class="member-popup-badge">🎖️ MÚSZ Licences Oktató</span>
+            </div>
+            <button class="member-popup-close" id="popup-close-btn" aria-label="Bezárás">×</button>
+        </div>
+
+        <div class="member-popup-body">
+            <p class="member-popup-short" id="popup-short"></p>
+            <div class="member-popup-expanded" id="popup-expanded"></div>
+            <div class="member-popup-tags" id="popup-tags"></div>
+        </div>
+
+        <div class="member-popup-footer">
+            <button class="member-popup-more-btn" id="popup-more-btn">További részletek ↓</button>
+        </div>
+    </div>
+</div>
+    <script>
+(function () {
+    // ═══ OKTATÓK ADATAI ═══
+    var coaches = {
+        'bozsi': {
+            name: 'Bözsi néni',
+            avatar: 'bozsi karakter.png',
+            short: 'A csapat lelke és alapítója. Sok éve dolgozik gyerekekkel, és neki az a legfontosabb, hogy minden gyerek biztonságban érezze magát a vízben.',
+            expanded: 'Kovács Erzsébet, vagy ahogy mindenki ismeri, Bözsi néni, a Dinamikus Delfinek vezetőoktatója és az Úszó Nemzet Program oktatója. Sokéves tapasztalatával nemcsak az oktatást irányítja, hanem az egész csapat munkáját is összefogja. Kiemelten fontos számára, hogy a gyerekek biztonságos, támogató közegben tanuljanak, miközben az úszás minden alkalommal örömteli élmény marad számukra.',
+            tags: ['🏊 Kedvenc úszásnem: Mellúszás', '🍰 Kedvenc édesség: Milka Mmmax Tejcsokoládé Choco Jelly', '🎨 Kedvenc szín: Fehér']
+        },
+        'eszti': {
+            name: 'Eszti néni',
+    avatar: 'eszti karakter.png',
+    short: 'Türelmes és nyugodt oktató, aki könnyen megtalálja a hangot a gyerekekkel.',
+    expanded: 'Horváth Eszter, vagy ahogy a gyerekek ismerik, Eszti néni, a Dinamikus Delfinek és az Úszó Nemzet Program oktatója. Nyugodt, türelmes hozzáállásával hamar bizalmat ébreszt a gyerekekben. Fontos számára, hogy mindenki a saját tempójában haladjon: a bizonytalanabbaknak is megadja a szükséges időt és bátorítást, hogy fokozatosan egyre felszabadultabban vegyenek részt a közös foglalkozásokon..',
+    tags: ['🏊 Kedvenc úszásnem: Gyorsúszás', '🍰 Kedvenc édesség: Bármi, ami süti!', '🎨 Kedvenc szín: Fehér']
+},
+        'fani': {
+            name: 'Fáni néni',
+    avatar: 'fani karakter.png',
+    short: 'Figyelmes oktató: észreveszi, ha valakinek éppen több biztatásra vagy egy kis extra segítségre van szüksége.',
+    expanded: 'Csöndesné Kovács Irén, vagy ahogy a gyerekek szólítják, Fáni néni, a Dinamikus Delfinek és az Úszó Nemzet Program oktatója. Különösen figyel arra, hogy észrevegye, kinek van szüksége egy kis extra biztatásra vagy segítségre. Fontosnak tartja az egyéni fejlődést, és ugyanúgy értékeli az első önálló merülést, mint egy már magabiztosan végrehajtott úszótempót.',
+    tags: ['🏊 Kedvenc úszásnem: Gyorsúszás', '🍰 Kedvenc édesség: Tejcsokoládé, kapuciner szelet', '🎨 Kedvenc szín: Zöld']
+}
+    };
+
+    var overlay = document.getElementById('member-popup-overlay');
+    var card    = document.getElementById('member-popup-card');
+    var closeBtn = document.getElementById('popup-close-btn');
+    var moreBtn  = document.getElementById('popup-more-btn');
+    if (!overlay) return;
+
+    var expanded = false;
+
+    function openPopup(key) {
+        var d = coaches[key];
+        if (!d) return;
+        expanded = false;
+
+        document.getElementById('popup-avatar').src = d.avatar;
+        document.getElementById('popup-avatar').alt = d.name;
+        document.getElementById('popup-name').textContent = d.name;
+        document.getElementById('popup-short').textContent = d.short;
+        document.getElementById('popup-expanded').textContent = d.expanded;
+        document.getElementById('popup-expanded').classList.remove('shown');
+        moreBtn.textContent = 'További részletek ↓';
+
+        var tagsEl = document.getElementById('popup-tags');
+        tagsEl.innerHTML = '';
+        d.tags.forEach(function(t) {
+            var span = document.createElement('span');
+            span.className = 'member-popup-tag';
+            span.textContent = t;
+            tagsEl.appendChild(span);
+        });
+
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        // fókusz a bezáró gombra (akadálymentesség)
+        setTimeout(function() { closeBtn.focus(); }, 50);
+    }
+
+    function closePopup() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    moreBtn.addEventListener('click', function() {
+        expanded = !expanded;
+        document.getElementById('popup-expanded').classList.toggle('shown', expanded);
+        moreBtn.textContent = expanded ? 'Kevesebb megjelenítése ↑' : 'Tovább olvasom →';
+        if (expanded) {
+            document.getElementById('popup-expanded').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+
+    closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closePopup();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closePopup();
+    });
+
+    // ═══ TRIGGEREK a floating kártyákon ═══
+    var triggers = [
+        { el: document.querySelector('.member-1'), key: 'bozsi' },
+        { el: document.querySelector('.member-2'), key: 'eszti' },
+        { el: document.querySelector('.member-3'), key: 'fani'  }
+    ];
+    triggers.forEach(function(t) {
+        if (!t.el) return;
+        t.el.setAttribute('role', 'button');
+        t.el.setAttribute('tabindex', '0');
+        t.el.setAttribute('aria-label', 'Bemutatkozás megtekintése');
+        t.el.addEventListener('click', function() { openPopup(t.key); });
+        t.el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPopup(t.key); }
+        });
+    });
+})();
+</script>
+
+    
 </body>
 </html>
