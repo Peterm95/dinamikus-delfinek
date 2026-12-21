@@ -1165,6 +1165,16 @@
     animation: floatingDolphin 3s ease-in-out infinite;
 }
 
+/* Dini animált WebM (átlátszó háttér): a videó saját mozgása elég, ezért nincs külön lebegés */
+video.floating-dini {
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: transparent;
+    animation: none;
+    transform: scaleX(-1);
+}
+
 .dini-bubble {
     position: relative;
     max-width: 230px;
@@ -3781,7 +3791,7 @@ html, body { overflow-x: clip; }
             <a href="#jelentkezes" id="dini-bubble-link">Itt tudtok jelentkezni.</a>
         </p>
     </div>
-    <img src="Dini-dance.gif" alt="Dini a delfin" class="floating-dini" id="dini-avatar">
+    <video class="floating-dini" id="dini-avatar" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Dini a delfin" role="img"></video>
 </div>
 
     <script>
@@ -4383,6 +4393,91 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
+    // ═══════════ DINI ANIMÁCIÓ ═══════════
+    // dini-dance-full.webm (átlátszó WebM): a megjelenés egyszer fut le, utána a tánc ismétlődik.
+    // Ha a fájl csak rövid táncklip (< 6 mp), az egészet ismétli. Safari/iOS és hiba esetén a GIF marad.
+    (function initDiniAnimation() {
+        var avatar = document.getElementById('dini-avatar');
+        if (!avatar || avatar.tagName !== 'VIDEO') return;
+
+        var SRC = 'dini-dance-full.webm?v=2';
+        var GIF = 'Dini-dance.gif';
+        var LOOP_START = 4.625;
+        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function useGif() {
+            var current = document.getElementById('dini-avatar');
+            if (!current || current.tagName !== 'VIDEO') return;
+            var img = new Image();
+            img.id = 'dini-avatar';
+            img.className = 'floating-dini';
+            img.alt = 'Dini a delfin';
+            img.src = GIF;
+            current.parentNode.replaceChild(img, current);
+        }
+
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isSafari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(ua);
+        var canWebm = !!(avatar.canPlayType && avatar.canPlayType('video/webm; codecs="vp9"'));
+        if (isIOS || isSafari || !canWebm) { useGif(); return; }
+
+        var hasIntro = false, loopEnd = 0;
+        avatar.muted = true;
+        avatar.defaultMuted = true;
+        avatar.playsInline = true;
+
+        avatar.addEventListener('loadedmetadata', function () {
+            hasIntro = avatar.duration > 6;
+            loopEnd = avatar.duration;
+            avatar.loop = !hasIntro; // a rövid, csak-tánc fájlt a böngésző ismétli
+        });
+
+        function wrap() {
+            if (hasIntro && avatar.currentTime >= loopEnd - 0.05) avatar.currentTime = LOOP_START;
+        }
+        if (typeof avatar.requestVideoFrameCallback === 'function') {
+            var onFrame = function () { wrap(); avatar.requestVideoFrameCallback(onFrame); };
+            avatar.requestVideoFrameCallback(onFrame);
+        } else {
+            var onTick = function () { wrap(); window.requestAnimationFrame(onTick); };
+            window.requestAnimationFrame(onTick);
+        }
+
+        avatar.addEventListener('ended', function () {
+            avatar.currentTime = hasIntro ? LOOP_START : 0;
+            var again = avatar.play();
+            if (again && again.catch) again.catch(function () {});
+        });
+        avatar.addEventListener('error', useGif);
+
+        // háttérben lévő lapon álljon meg, bezárt buboréknál ne induljon újra
+        document.addEventListener('visibilitychange', function () {
+            var current = document.getElementById('dini-avatar');
+            if (!current || current.tagName !== 'VIDEO') return;
+            if (document.hidden || reduceMotion || widget.classList.contains('is-hidden')) {
+                current.pause();
+            } else {
+                var resumed = current.play();
+                if (resumed && resumed.catch) resumed.catch(function () {});
+            }
+        });
+
+        avatar.src = SRC;
+        if (reduceMotion) {
+            // csökkentett mozgás: egy álló, kész póz
+            avatar.addEventListener('loadeddata', function () {
+                avatar.currentTime = hasIntro ? LOOP_START + 0.2 : 0.5;
+                avatar.pause();
+            }, { once: true });
+        } else {
+            var started = avatar.play();
+            if (started && started.catch) {
+                started.catch(function (err) { if (err && err.name === 'NotAllowedError') useGif(); });
+            }
+        }
+    })();
+
     // a buborék késleltetve jelenik meg, Dini már az elejétől táncol
     setTimeout(function() {
         bubble.classList.add('visible');
@@ -4392,6 +4487,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // bezáráskor a buborékkal együtt Dini is eltűnik
     function closeAll(eventName) {
         widget.classList.add('is-hidden');
+        // a buborékkal együtt Dini animációja is álljon le (a halványodás után)
+        setTimeout(function () {
+            var diniVideo = document.getElementById('dini-avatar');
+            if (diniVideo && typeof diniVideo.pause === 'function') diniVideo.pause();
+        }, 350);
         try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
         track(eventName);
     }
