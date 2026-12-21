@@ -3343,7 +3343,87 @@ Gondosan felépített, biztonságos és aktív napirendünk garantálja, hogy eg
         <div class="container" style="position: relative;">
             
             <div class="decor-avatar" style="position: absolute; top: -45px; right: -20px; width: 115px; transform: rotate(10deg); z-index: 20;">
-                <img src="Dini-dance.gif" alt="Dini" style="width: 100%; display: block;">
+                <div id="tabor-dini" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                    <img src="Dini-dance.gif" alt="Dini" style="width: 100%; display: block;">
+                </div>
+                <script>
+                (function () {
+                    // Átlátszó Dini: WebM (Chrome/Firefox/Edge), animált WebP (Safari/iPhone), tartalék: GIF
+                    var box = document.getElementById('tabor-dini');
+                    if (!box) return;
+                    var gif = box.querySelector('img');
+                    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    var ua = navigator.userAgent || '';
+                    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                    var isSafari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(ua);
+                    var layerCss = 'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;';
+                    function dropGif() { if (gif && gif.parentNode === box) box.removeChild(gif); }
+
+                    if (isIOS || isSafari) {
+                        var INTRO = '/dini-intro.webp?v=1', LOOP = '/dini-loop.webp?v=1', INTRO_MS = 4620;
+                        var pre = new Image(); pre.src = LOOP;
+                        var intro = new Image();
+                        intro.alt = ''; intro.style.cssText = layerCss;
+                        intro.onload = function () {
+                            dropGif();
+                            setTimeout(function () {
+                                var loop = new Image();
+                                loop.alt = ''; loop.style.cssText = layerCss;
+                                loop.onload = function () { if (intro.parentNode === box) box.removeChild(intro); };
+                                loop.src = LOOP;
+                                box.appendChild(loop);
+                            }, INTRO_MS);
+                        };
+                        box.appendChild(intro);
+                        intro.src = INTRO; // ha nem tölt be, marad a GIF
+                        return;
+                    }
+
+                    var video = document.createElement('video');
+                    if (!(video.canPlayType && video.canPlayType('video/webm; codecs="vp9"'))) return;
+                    var LOOP_START = 4.625, hasIntro = false, loopEnd = 0;
+                    video.muted = true; video.defaultMuted = true; video.playsInline = true;
+                    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+                    video.setAttribute('aria-hidden', 'true');
+                    video.disablePictureInPicture = true;
+                    video.style.cssText = layerCss + 'pointer-events:none;';
+                    video.addEventListener('loadedmetadata', function () {
+                        hasIntro = video.duration > 6;
+                        loopEnd = video.duration;
+                        video.loop = !hasIntro;
+                    });
+                    function wrap() {
+                        if (hasIntro && video.currentTime >= loopEnd - 0.05) video.currentTime = LOOP_START;
+                    }
+                    if (typeof video.requestVideoFrameCallback === 'function') {
+                        var onFrame = function () { wrap(); video.requestVideoFrameCallback(onFrame); };
+                        video.requestVideoFrameCallback(onFrame);
+                    } else {
+                        var onTick = function () { wrap(); window.requestAnimationFrame(onTick); };
+                        window.requestAnimationFrame(onTick);
+                    }
+                    video.addEventListener('ended', function () {
+                        video.currentTime = hasIntro ? LOOP_START : 0;
+                        var again = video.play();
+                        if (again && again.catch) again.catch(function () {});
+                    });
+                    video.addEventListener('playing', dropGif, { once: true });
+                    video.addEventListener('error', function () { if (video.parentNode === box) box.removeChild(video); });
+                    video.src = '/dini-dance-full.webm?v=2';
+                    box.appendChild(video);
+                    var started = video.play();
+                    if (started && started.catch) started.catch(function () {});
+                    // csak akkor fusson, ha látszik az oldalon
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(function (entries) {
+                            entries.forEach(function (en) {
+                                if (en.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+                                else video.pause();
+                            });
+                        }).observe(box);
+                    }
+                })();
+                </script>
             </div>
             
             <div class="promo-banner" style="background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-light) 100%); border-radius: 28px; padding: 40px; color: var(--white); box-shadow: var(--shadow-md); border: 2px solid rgba(0, 162, 255, 0.2); position: relative; overflow: hidden;">
