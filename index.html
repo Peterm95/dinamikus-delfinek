@@ -3729,7 +3729,7 @@ html, body { overflow-x: clip; }
 
             <!-- Jobb oszlop: Logó -->
             <div class="footer-right-col">
-                <img src="Dinamikus Delfinek logo.jpg" alt="Dinamikus Delfinek" class="footer-sig-img">
+                <img src="/DDicon.png" alt="Dinamikus Delfinek" class="footer-sig-img" onerror="this.onerror=null;this.src='/Dinamikus%20Delfinek%20logo.jpg'">
             </div> <!-- LEZÁRVA: footer-right-col -->
 
         </div> <!-- LEZÁRVA: footer-content-grid -->
@@ -5052,5 +5052,44 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
     
+<style id="dd-footer-layout">
+footer.footer .container{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start;max-width:1180px}
+footer.footer .footer-main-row,footer.footer .footer-content-grid{display:contents}
+
+/* oktatók középen, égkék vonalon */
+footer.footer .footer-wave-photo{grid-column:1/-1;grid-row:1;justify-self:center;position:static;transform:none;width:min(420px,80%);height:auto;max-height:none;margin:0 auto 50px;border-bottom:4px solid #38bdf8}
+
+/* bal oszlop: logó, név, Facebook */
+footer.footer .footer-right-col{grid-column:1;grid-row:2;justify-self:start;display:block;margin:0 0 14px;padding:0}
+footer.footer .footer-sig-img{display:block;position:static;transform:none;width:120px;height:120px;max-width:none;margin:0;padding:6px;box-sizing:border-box;border-radius:50%;background:#fff;object-fit:contain}
+footer.footer .footer-logo-brand{grid-column:1;grid-row:3;justify-self:start;position:static;transform:none;margin:0 0 18px}
+footer.footer .footer-brand-title{font:800 1.8rem/1.2 'Baloo 2',sans-serif;color:#fff;text-align:left}
+footer.footer .footer-main-row>div:last-child{grid-column:1;grid-row:4;justify-self:start;position:static;margin:0}
+footer.footer .f-facebook-cta{display:inline-block;background:transparent;color:#fff;border:2.5px solid rgba(255,255,255,.44);border-radius:50px;padding:12px 28px;box-shadow:none}
+footer.footer .f-facebook-cta:hover{border-color:#f5c400;color:#f5c400}
+
+/* jobb oszlop: kapcsolat */
+footer.footer .footer-left-col{grid-column:2;grid-row:2/span 3;text-align:left;margin:0;padding:0}
+footer.footer .footer-section-title{color:#f5c400;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+footer.footer a[href^="tel:"]{display:inline-block;margin:6px 0;font:800 2rem/1.3 'Baloo 2',sans-serif!important;color:#f5c400!important;text-decoration:none}
+
+/* alsó sáv */
+footer.footer .footer-links-container{grid-column:1/-1;grid-row:5;justify-content:center;text-align:center;border-top:1px solid rgba(255,255,255,.13);margin-top:50px;padding-top:28px}
+footer.footer .footer-copyright-wrapper{grid-column:1/-1;grid-row:6;text-align:center;border:0}
+footer.footer .container>.footer-copyright{grid-column:1/-1;justify-self:center;text-align:center}
+
+@media(max-width:600px){
+  footer.footer .container{grid-template-columns:1fr;text-align:center}
+  footer.footer .footer-right-col,footer.footer .footer-logo-brand,footer.footer .footer-main-row>div:last-child{justify-self:center}
+  footer.footer .footer-brand-title,footer.footer .footer-left-col{text-align:center}
+  footer.footer .footer-left-col{grid-column:1;grid-row:5;margin-top:34px}
+  footer.footer .footer-links-container{grid-row:6}
+  footer.footer .footer-copyright-wrapper{grid-row:7}
+}
+/* az oktatók a lábléc teteje fölül integetnek */
+footer.footer,body > footer.footer{overflow:visible}
+footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-events:none}
+@media(max-width:768px){footer.footer .footer-wave-photo{width:min(300px,80%);margin:-120px auto 34px;order:0}}
+</style>
 </body>
 </html>
