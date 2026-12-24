@@ -2606,6 +2606,298 @@ section[id] { scroll-margin-top: 20px; }
 
 		
 	</style>
+<style>
+/* ═══════════ TÁBORI JELENTKEZÉS – STÍLUSOK ═══════════ */
+
+/* a sticky összegző sávhoz: az overflow-x:hidden helyett clip (ugyanaz a javítás, mint az úszós oldalon) */
+html, body { overflow-x: clip; }
+
+#jelentkezes.tj-sec {
+    --tj-navy: var(--navy, #0a3075);
+    --tj-navy2: var(--navy2, #061e50);
+    --tj-sky: var(--sky, #38bdf8);
+    --tj-sky-lt: var(--sky-lt, #e0f2fe);
+    --tj-yellow: var(--yellow, #f5c400);
+    --tj-ok: #15803d;
+    --tj-bad: #b91c1c;
+    --tj-shadow: 0 30px 70px rgba(6, 30, 80, 0.15);
+    --tj-shadow-sm: 0 6px 16px rgba(10, 48, 117, 0.06);
+    --tj-shadow-md: 0 12px 28px rgba(10, 48, 117, 0.09);
+    overflow: visible;           /* a .section-space overflow:hidden-je megölné a sticky sávot */
+    padding-bottom: 100px;
+}
+#jelentkezes.tj-sec *, #jelentkezes.tj-sec *::before, #jelentkezes.tj-sec *::after { box-sizing: border-box; }
+
+/* ── értesítő sáv ── */
+.tj-notice {
+    max-width: 680px; margin: 0 auto 25px; text-align: center;
+    background: var(--tj-sky-lt); border: 2px solid var(--tj-sky); color: var(--tj-navy2);
+    padding: 12px 16px; border-radius: 12px; font-size: 14.5px; font-weight: 700; line-height: 1.45;
+    position: relative;
+}
+.tj-notice.star { background: #fffde7; border-color: var(--tj-yellow); }
+
+/* ── haladásjelző ── */
+.tj-progress { display: flex; align-items: center; justify-content: center; max-width: 600px; margin: 0 auto 25px; padding: 0 20px; }
+.tj-pstep { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .45; transition: opacity .25s ease; }
+.tj-pstep.active { opacity: 1; }
+.tj-pcircle {
+    width: 34px; height: 34px; border-radius: 50%; background: #e2e8f0; color: #64748b;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+    transition: background .25s ease, color .25s ease;
+}
+.tj-pstep.active .tj-pcircle { background: var(--tj-navy); color: #fff; animation: tjPop .35s ease; }
+.tj-plabel { font-size: 12.5px; font-weight: 700; color: #475569; white-space: nowrap; }
+.tj-pline { flex: 1; height: 3px; background: #e2e8f0; margin: 0 10px 22px; border-radius: 2px; max-width: 80px; transition: background .25s ease; }
+.tj-pline.on { background: var(--tj-navy); }
+@keyframes tjPop { 0% { transform: scale(.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* ── doboz (körbefutó kék fény, mint az úszós formon) ── */
+@property --tj-beam { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes tjBeam { to { --tj-beam: 360deg; } }
+.tj-stage { position: relative; max-width: 680px; margin: 0 auto; }
+.tj-box { position: relative; background: #fff; padding: 35px 24px; border-radius: 24px; box-shadow: var(--tj-shadow); }
+.tj-box::before {
+    content: ''; position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; pointer-events: none;
+    background: conic-gradient(from var(--tj-beam), transparent 0%, transparent 82%, rgba(14,165,233,.25) 90%, #0ea5e9 98%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: tjBeam 8s linear infinite;
+}
+
+/* ── lépések ── */
+.tj-step { display: none; }
+.tj-step.active { display: block; animation: tjStepIn .3s ease; }
+@keyframes tjStepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.tj-h { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 20px; color: var(--tj-navy); margin: 0 0 4px; }
+.tj-h-sub { font-size: 14px; color: #64748b; margin: 0 0 18px; line-height: 1.5; }
+
+/* ── mezők ── */
+.tj-group { margin-bottom: 18px; }
+.tj-label { display: block; font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 800; color: var(--tj-navy); margin-bottom: 6px; transition: color .2s ease; }
+.tj-group:focus-within > .tj-label { color: var(--tj-sky); }
+.tj-opt-label { font-weight: 400; color: #94a3b8; font-family: 'Nunito', sans-serif; font-size: 13px; }
+.tj-input {
+    width: 100%; padding: 14px 18px; border: 2px solid #cbd5e1; border-radius: 12px;
+    font-family: 'Nunito', sans-serif; font-size: 15px; outline: none; transition: all .2s ease;
+    background-color: #fff; color: #1e293b; -webkit-appearance: none; appearance: none;
+}
+.tj-input:focus { border-color: var(--tj-sky); box-shadow: 0 0 0 4px var(--tj-sky-lt); }
+input[type="date"].tj-input { min-height: 51px; }
+select.tj-input {
+    padding-right: 42px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230a3075' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+}
+.tj-err { display: none; color: var(--tj-bad); font-size: 12.5px; font-weight: 700; margin-top: 5px; }
+.tj-invalid > .tj-err { display: block; }
+.tj-invalid .tj-input { border-color: #ef4444; box-shadow: 0 0 0 4px #fee2e2; }
+.tj-hint { display: none; font-size: 12.5px; color: #a16207; background: #fef9c3; border-radius: 10px; padding: 6px 10px; margin-top: 6px; line-height: 1.4; }
+.tj-hint.show { display: block; }
+.tj-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tj-row2 > .tj-group { margin-bottom: 18px; }
+.tj-addr { display: flex; gap: 10px; }
+.tj-addr > div:first-child { flex: 0 0 38%; }
+.tj-addr > div:last-child { flex: 1; }
+
+/* ── gyermek-kártya ── */
+.tj-child { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 18px 16px 2px; margin-bottom: 16px; animation: tjIn .35s ease; }
+@keyframes tjIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tj-child-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.tj-child-t { display: flex; align-items: center; gap: 10px; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 17px; color: var(--tj-navy); }
+.tj-child-n { width: 30px; height: 30px; border-radius: 50%; background: var(--tj-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.tj-child-tag { font-family: 'Nunito', sans-serif; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 50px; background: #fef9c3; color: #a16207; }
+.tj-child-tag.sib { background: var(--tj-sky-lt); color: var(--tj-navy); }
+.tj-child-del { border: none; background: transparent; color: #94a3b8; font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px 10px; border-radius: 50px; transition: all .2s ease; }
+.tj-child-del:hover { background: #fee2e2; color: var(--tj-bad); }
+
+/* ── turnus-választó (az úszós napválasztó mintájára) ── */
+.tj-opts { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.tj-opt {
+    display: flex; align-items: center; gap: 14px; width: 100%; background: #fff; padding: 13px 16px;
+    border-radius: 16px; border: 2px solid #e2e8f0; box-shadow: var(--tj-shadow-sm); font-size: 14.5px; cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .15s ease;
+}
+.tj-opt:hover { border-color: #cbd5e1; box-shadow: var(--tj-shadow-md); transform: translateY(-1px); }
+.tj-opt input { flex-shrink: 0; width: 20px; height: 20px; accent-color: var(--tj-sky); cursor: pointer; }
+.tj-opt-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; flex-wrap: wrap; }
+.tj-opt-day { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 15.5px; color: var(--tj-navy); }
+.tj-opt-time { color: #64748b; font-size: 12.5px; font-weight: 700; }
+.tj-opt-st { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 50px; white-space: nowrap; line-height: 1.2; }
+.tj-opt[data-status="green"] .tj-opt-st { color: #15803d; background: #dcfce7; }
+.tj-opt[data-status="yellow"] .tj-opt-st { color: #a16207; background: #fef9c3; }
+.tj-opt[data-status="red"] .tj-opt-st { color: #b91c1c; background: #fee2e2; }
+.tj-opt[data-status="full"] .tj-opt-st { color: #64748b; background: #e2e8f0; }
+.tj-opt.sel { background: var(--tj-sky-lt); border-color: var(--tj-sky); box-shadow: var(--tj-shadow-md); animation: tjOptPop .3s ease; }
+@keyframes tjOptPop { 0% { transform: scale(1); } 40% { transform: scale(1.015); } 100% { transform: scale(1); } }
+.tj-opt[data-status="full"] { background: #f8fafc; cursor: not-allowed; opacity: .6; }
+.tj-opt[data-status="full"] input { cursor: not-allowed; }
+.tj-invalid .tj-opts .tj-opt { border-color: #ef4444; }
+
+/* ── testvér hozzáadása ── */
+.tj-add {
+    width: 100%; padding: 14px; border: 2px dashed #94a3b8; background: transparent; border-radius: 16px;
+    color: var(--tj-navy); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14.5px; cursor: pointer;
+    transition: all .2s ease; margin-bottom: 18px;
+}
+.tj-add:hover { border-color: var(--tj-sky); background: var(--tj-sky-lt); }
+.tj-add:disabled { opacity: .5; cursor: not-allowed; }
+.tj-add small { display: block; font-weight: 700; color: #64748b; font-size: 12.5px; margin-top: 2px; }
+
+/* ── kuponkód ── */
+.tj-coupon { background: #fffde7; border: 2px dashed var(--tj-yellow); border-radius: 20px; padding: 16px; margin-bottom: 18px; transition: all .25s ease; }
+.tj-coupon.ok { background: #f0fdf4; border: 2px solid #22c55e; }
+.tj-coupon.bad { background: #fef2f2; border: 2px solid #ef4444; }
+.tj-coupon .tj-label { margin-bottom: 8px; }
+.tj-coupon-row { display: flex; gap: 10px; }
+.tj-coupon-row .tj-input { text-transform: uppercase; letter-spacing: 1.5px; font-weight: 800; }
+.tj-prefix-wrap { position: relative; flex: 1; min-width: 0; }
+.tj-prefix { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-weight: 800; letter-spacing: 1.5px; color: var(--tj-navy); pointer-events: none; font-size: 15px; }
+.tj-prefix-wrap .tj-input { padding-left: 74px; }
+.tj-coupon-btn {
+    flex-shrink: 0; border: none; background: var(--tj-navy); color: #fff; border-radius: 12px; padding: 0 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; transition: opacity .2s ease;
+}
+.tj-coupon-btn:disabled { opacity: .6; cursor: wait; }
+.tj-coupon-msg { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: #64748b; min-height: 0; }
+.tj-coupon.ok .tj-coupon-msg { color: var(--tj-ok); }
+.tj-coupon.bad .tj-coupon-msg { color: var(--tj-bad); }
+
+/* ── összegzés (az úszós rendelés-összegző mintájára) ── */
+.tj-sum { background: var(--tj-sky-lt); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+.tj-sum-empty { font-size: 14px; color: #475569; font-weight: 700; text-align: center; padding: 6px 0; }
+.tj-s-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid rgba(10,48,117,.12); }
+.tj-s-head-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tj-s-icon { font-size: 22px; line-height: 1; display: inline-block; animation: tjSwim 3.2s ease-in-out infinite; }
+@keyframes tjSwim { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(-6deg); } }
+.tj-s-title { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 16.5px; color: var(--tj-navy); }
+.tj-s-total { font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 22px; color: var(--tj-navy); white-space: nowrap; }
+.tj-s-kid { padding: 10px 0 4px; border-bottom: 1px dashed rgba(10,48,117,.18); }
+.tj-s-kid:last-of-type { border-bottom: 0; }
+.tj-s-kid-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 800; color: var(--tj-navy2); font-size: 14.5px; }
+.tj-s-kid-h span:last-child { white-space: nowrap; }
+.tj-s-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 4px 0; font-size: 13.5px; color: #475569; }
+.tj-s-row strong { color: var(--tj-navy2); font-weight: 800; text-align: right; white-space: nowrap; }
+.tj-s-row.disc strong { color: var(--tj-ok); }
+.tj-s-row.strike strong { text-decoration: line-through; text-decoration-color: #94a3b8; color: #64748b; font-weight: 700; }
+.tj-s-row.dep { margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(10,48,117,.18); }
+.tj-s-turnus { font-size: 12.5px; color: #64748b; padding: 2px 0 4px; line-height: 1.5; }
+.tj-s-totals { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(10,48,117,.18); }
+.tj-s-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: #64748b; }
+.tj-s-warn { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #a16207; }
+.tj-bump { animation: tjBump .4s ease; }
+@keyframes tjBump { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* ── ragadós összegző sáv az 1. lépésben ── */
+.tj-bar {
+    position: sticky; bottom: 12px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(6, 30, 80, .96); color: #fff; padding: 10px 10px 10px 22px; border-radius: 100px;
+    box-shadow: 0 14px 34px rgba(6, 30, 80, .3); margin-top: 18px;
+}
+.tj-bar-total { font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 22px; line-height: 1.1; }
+.tj-bar-sub { font-size: 11.5px; opacity: .75; font-weight: 700; }
+.tj-next {
+    border: none; cursor: pointer; background: var(--tj-yellow); color: var(--tj-navy2); border-radius: 50px;
+    font-family: 'Baloo 2', cursive; font-weight: 900; font-size: 15px; padding: 12px 22px; white-space: nowrap;
+    transition: transform .15s ease, box-shadow .2s ease; box-shadow: 0 8px 24px rgba(245, 196, 0, .25);
+}
+.tj-next:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245, 196, 0, .4); }
+.tj-next:active { transform: scale(.96); }
+.tj-next::after { content: '→'; display: inline-block; margin-left: 8px; animation: tjArrow 1.8s ease-in-out infinite; }
+@keyframes tjArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+/* ── 2. lépés gombjai ── */
+.tj-back { width: 100%; margin-top: 12px; padding: 14px; border-radius: 50px; border: none; background: #f1f5f9; color: #334155; font-weight: 800; font-size: 15px; cursor: pointer; font-family: 'Nunito', sans-serif; }
+#tj-submit { width: 100%; margin-top: 10px; position: relative; animation: tjGlow 3.2s ease-in-out infinite; }
+#tj-submit::after { content: '🐬'; display: inline-block; margin-left: 8px; transform-origin: 50% 70%; animation: tjDolphin 3s ease-in-out infinite; }
+#tj-submit:disabled { opacity: .7; cursor: wait; animation: none; }
+#tj-submit:disabled::after { display: none; }
+@keyframes tjGlow {
+    0%, 100% { box-shadow: 0 8px 24px rgba(245, 196, 0, .25), 0 0 0 0 rgba(245, 196, 0, 0); }
+    50% { box-shadow: 0 10px 30px rgba(245, 196, 0, .45), 0 0 0 7px rgba(245, 196, 0, .10); }
+}
+@keyframes tjDolphin { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-14deg) translateY(-2px); } 75% { transform: rotate(12deg) translateY(1px); } }
+.tj-consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; cursor: pointer; font-size: 14px; color: #475569; line-height: 1.45; margin: 4px 0 8px; }
+.tj-consent input { transform: scale(1.2); margin-top: 3px; flex-shrink: 0; accent-color: var(--tj-sky); }
+.tj-consent a { color: var(--tj-navy); font-weight: 800; text-decoration: underline; }
+.tj-alert { display: none; background: #fef2f2; border: 2px solid #ef4444; color: var(--tj-bad); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 700; line-height: 1.45; margin-bottom: 14px; }
+.tj-alert.show { display: block; }
+.tj-recaptcha-note { font-size: 11.5px; color: #94a3b8; text-align: center; margin: 14px 0 0; line-height: 1.5; }
+.tj-recaptcha-note a { color: #64748b; }
+.grecaptcha-badge { visibility: hidden !important; }
+
+/* ── zárolt állapot (visszaszámlálás) ── */
+.tj-lock { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 40px 24px; text-align: center; box-shadow: var(--tj-shadow); }
+.tj-lock[hidden], .tj-wrap[hidden], .tj-modal[hidden] { display: none; }
+.tj-lock-icon { font-size: 44px; margin-bottom: 8px; }
+.tj-count { display: flex; justify-content: center; gap: 12px; margin: 22px 0 18px; }
+.tj-count div { min-width: 68px; background: var(--tj-navy); color: #fff; border-radius: 16px; padding: 12px 8px; }
+.tj-count b { display: block; font-family: 'Baloo 2', cursive; font-size: 28px; line-height: 1.1; }
+.tj-count span { font-size: 11.5px; font-weight: 700; opacity: .8; }
+.tj-lock p { color: #475569; font-size: 14.5px; line-height: 1.6; max-width: 460px; margin: 0 auto; }
+.tj-lock .tj-coupon-msg { text-align: center; }
+
+/* ── dekor-szereplők (csak széles képernyőn) ── */
+.tj-decor { position: absolute; width: 110px; z-index: 10; pointer-events: none; border-radius: 35px 10px 35px 10px; box-shadow: 0 15px 35px rgba(10, 48, 117, .1); }
+.tj-decor img { width: 100%; display: block; border-radius: 35px 10px 35px 10px; }
+.tj-decor.l { top: 20%; left: -160px; background: var(--tj-yellow); }
+.tj-decor.r { top: 45%; right: -170px; width: 120px; background: var(--tj-sky); }
+@media (max-width: 1200px) { .tj-decor { display: none; } }
+
+/* ── felugró ablak ── */
+.tj-modal { position: fixed; inset: 0; background: rgba(6, 30, 80, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 20px; animation: tjFade .3s ease-out; }
+.tj-modal-card { background: #fff; padding: 36px 28px; border-radius: 28px; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 30px 70px rgba(6, 30, 80, .25); animation: tjScale .3s cubic-bezier(.175, .885, .32, 1.275); max-height: 90vh; overflow-y: auto; }
+.tj-modal-icon { font-size: 50px; margin-bottom: 12px; }
+.tj-modal-card h3 { font-family: 'Baloo 2', cursive; font-size: 28px; color: var(--tj-navy); margin: 0 0 8px; font-weight: 900; }
+.tj-modal-card p { font-size: 15.5px; color: #475569; line-height: 1.5; margin: 0 0 14px; }
+.tj-modal-info { text-align: left; background: var(--tj-sky-lt); border-radius: 14px; padding: 14px 16px; font-size: 14.5px; color: var(--tj-navy2); line-height: 1.7; margin-bottom: 18px; }
+@keyframes tjFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tjScale { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── küldés közbeni betöltő: Dini kiugrik a vízből ── */
+.tj-loading { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 100000; background: rgba(246, 251, 255, .9); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.tj-loading.active { display: flex; }
+.tj-loading-card { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#tj-loading-text { font-size: 17px; font-weight: 700; color: var(--tj-navy); }
+.tj-anim { position: relative; width: 240px; height: 170px; overflow: hidden; border-radius: 0 0 28px 28px; }
+.tj-jx { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; z-index: 1; animation: tjMoveX 1.6s linear infinite; }
+.tj-jy { position: absolute; left: -26px; bottom: 0; width: 52px; font-size: 50px; line-height: 1; transform-origin: 50% 55%; animation: tjMoveY 1.6s infinite; }
+.tj-jy span { display: block; transform: scaleX(-1); }
+.tj-water { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 100%); border-radius: 0 0 28px 28px; z-index: 2; }
+.tj-water::before { content: ''; position: absolute; left: 0; top: -10px; width: calc(100% + 20px); height: 20px; background: radial-gradient(circle at 10px 10px, #7DD3FC 9px, transparent 10px) repeat-x; background-size: 20px 20px; animation: tjWave 1s linear infinite; }
+@keyframes tjMoveX { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
+@keyframes tjMoveY {
+    0% { transform: translateY(50px) rotate(-24deg); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+    50% { transform: translateY(-86px) rotate(30deg); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
+    100% { transform: translateY(50px) rotate(78deg); }
+}
+@keyframes tjWave { to { transform: translateX(-20px); } }
+
+/* ── megjelenés görgetésre (egyetlen, finom) ── */
+.tj-reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s cubic-bezier(.16, 1, .3, 1), transform .75s cubic-bezier(.16, 1, .3, 1); }
+.tj-reveal.in { opacity: 1; transform: none; }
+
+/* ── mobil ── */
+@media (max-width: 560px) {
+    .tj-box { padding: 26px 14px; }
+    .tj-row2 { grid-template-columns: 1fr; gap: 0; }
+    .tj-opt { padding: 12px 14px; gap: 10px; }
+    .tj-opt-st { font-size: 9.5px; padding: 4px 8px; }
+    .tj-bar { padding-left: 16px; }
+    .tj-bar-total { font-size: 19px; }
+    .tj-next { padding: 11px 16px; font-size: 14px; }
+    .tj-coupon-row { flex-direction: column; }
+    .tj-coupon-btn { padding: 12px 20px; }
+    .tj-count { gap: 8px; }
+    .tj-count div { min-width: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tj-box::before, #tj-submit, #tj-submit::after, .tj-next::after, .tj-s-icon, .tj-pstep.active .tj-pcircle,
+    .tj-child, .tj-opt.sel, .tj-step.active, .tj-bump, .tj-jx, .tj-jy, .tj-water::before { animation: none !important; }
+    .tj-reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2668,7 +2960,7 @@ section[id] { scroll-margin-top: 20px; }
                 <span class="hf-icon">☀️</span>
                 <div class="hf-label">Időpontok</div>
                 <div class="hf-value">2027 július, Győr</div>
-                <div class="hf-sub">Hamarosan pontos dátumok!</div>
+                <div class="hf-sub" id="sz-hero-datum">Hamarosan pontos dátumok!</div>
             </div>
         </div>
 
@@ -3044,15 +3336,15 @@ Gondosan felépített, biztonságos és aktív napirendünk garantálja, hogy eg
 
                     <div class="tabor-price-side">
                         <div class="price-giant-badge" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%); box-shadow: none;">
-        <div class="p-g-lbl">Várható Tábori Díj</div>
-        <div class="p-g-cost" style="font-size: 32px;">60–80.000 Ft/hét</div>
-        <div class="p-g-note" style="background: rgba(255,255,255,0.15); color: #fff;">A 2027-es pontos ár hamarosan érkezik.</div>
+        <div class="p-g-lbl" id="sz-ar-lbl">Várható Tábori Díj</div>
+        <div class="p-g-cost" id="sz-ar" style="font-size: 32px;">60–80.000 Ft/hét</div>
+        <div class="p-g-note" id="sz-ar-note" style="background: rgba(255,255,255,0.15); color: #fff;">A 2027-es pontos ár hamarosan érkezik.</div>
     </div>
                     </div>
                 </div>
 				<div class="section-cta">
                 <a href="#jelentkezes" class="cta-btn cta-btn-sm" data-umami-event="cta-csomag">🔔 Feliratkozás a 2027-es táborra</a>
-                <p class="section-cta-note">Ingyenes feliratkozás – elsőként tudod meg a részleteket.</p>
+                <p class="section-cta-note" id="sz-cta-note">Ingyenes feliratkozás – elsőként tudod meg a részleteket.</p>
             </div>
             </div>
         </div>
@@ -3136,7 +3428,7 @@ Gondosan felépített, biztonságos és aktív napirendünk garantálja, hogy eg
 </div>
 
                 <div class="panel-right">
-                    <div style="background: #ffffff; border: 2px dashed #cbd5e1; padding: 40px; border-radius: 24px; text-align: center; grid-column: span 2;">
+                    <div id="sz-idopontok" style="background: #ffffff; border: 2px dashed #cbd5e1; padding: 40px; border-radius: 24px; text-align: center; grid-column: span 2;">
         <span style="font-size: 40px;">📅</span>
         <h4 style="font-family: 'Baloo 2', cursive; font-size: 22px; color: #031640; margin-top: 10px;">A 2027-es tábor időpontjai hamarosan érkeznek!</h4>
         <p style="color: #64748b; font-size: 15px; margin-top: 5px;">Már tervezzük a következő nyarat. A pontos turnusokat várhatóan 2027 januárjában tesszük közzé.</p>
@@ -3525,6 +3817,165 @@ Gondosan felépített, biztonságos és aktív napirendünk garantálja, hogy eg
     </div>
 </div>
 </section>
+
+<!-- csak akkor jelenik meg, ha az admin felületen engedélyezve van (lásd nyisd()) -->
+<section class="section-space tj-sec" id="tabor-jelentkezes" hidden>
+    <div class="container">
+        <h2 class="section-title">Biztosítsd a gyermeked <span>helyét a 2027-es táborban!</span></h2>
+        <p class="section-sub">A csoportok létszáma limitált a maximális biztonság érdekében. Pár perc alatt kitöltheted: egy jelentkezéssel több testvért is be tudsz regisztrálni, a kedvezményeket pedig automatikusan számoljuk.</p>
+
+        <div class="tj-notice" id="tj-notice">🐬 Testvéred is jön? Add hozzá a jelentkezéshez, a testvérkedvezmény automatikusan jár.</div>
+
+        <!-- zárolt állapot: csak akkor látszik, ha a CFG.zarolas be van kapcsolva -->
+        <div class="tj-lock" id="tj-lock" hidden>
+            <div class="tj-lock-icon">🔒</div>
+            <h3 class="tj-h">A jelentkezés hamarosan indul</h3>
+            <div class="tj-count" id="tj-count" aria-live="off">
+                <div><b data-u="d">0</b><span>nap</span></div>
+                <div><b data-u="h">0</b><span>óra</span></div>
+                <div><b data-u="m">0</b><span>perc</span></div>
+                <div><b data-u="s">0</b><span>mp</span></div>
+            </div>
+            <p id="tj-lock-text">A nyilvános jelentkezés indulása: <strong id="tj-open-text"></strong>. A hírlevélre feliratkozók 48 órával korábban, a levelükben kapott linken vagy kóddal jelentkezhetnek.</p>
+            <div class="tj-coupon-row" style="max-width:420px; margin:18px auto 0;">
+                <input type="text" id="tj-elo" class="tj-input" placeholder="Hírlevélben kapott kód" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+                <button type="button" class="tj-coupon-btn" id="tj-elo-btn">Belépek</button>
+            </div>
+            <p class="tj-coupon-msg" id="tj-elo-msg" role="status"></p>
+        </div>
+
+        <div class="tj-wrap" id="tj-wrap">
+            <div class="tj-progress" aria-label="Jelentkezés lépései">
+                <div class="tj-pstep active" data-s="1"><span class="tj-pcircle">1</span><span class="tj-plabel">Gyerekek és turnusok</span></div>
+                <div class="tj-pline" id="tj-pline"></div>
+                <div class="tj-pstep" data-s="2"><span class="tj-pcircle">2</span><span class="tj-plabel">Kapcsolattartás</span></div>
+            </div>
+
+            <div class="tj-stage">
+                <div class="tj-decor l"><img src="bozsi karakter.png" alt="" loading="lazy"></div>
+
+                <div class="tj-box tj-reveal" id="tj-box">
+                    <form id="tj-form" novalidate autocomplete="on">
+
+                        <!-- ═════════ 1. LÉPÉS ═════════ -->
+                        <div class="tj-step active" id="tj-step-1">
+                            <h3 class="tj-h">Ki jön a táborba?</h3>
+                            <p class="tj-h-sub">Add meg a gyermek adatait, és jelöld be, melyik turnus(ok)ra jönne. Lent azonnal látod a pontos díjat.</p>
+
+                            <div id="tj-children"></div>
+
+                            <button type="button" class="tj-add" id="tj-add">＋ Testvér hozzáadása<small id="tj-add-sub"></small></button>
+
+                            <div class="tj-coupon" id="tj-coupon">
+                                <label class="tj-label" for="tj-kupon">Van kuponkódod?</label>
+                                <div class="tj-coupon-row">
+    <div class="tj-prefix-wrap">
+        <span class="tj-prefix">DINI-</span>
+        <input type="text" id="tj-kupon" class="tj-input" placeholder="K7X2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9">
+    </div>
+    <button type="button" class="tj-coupon-btn" id="tj-kupon-btn">Beváltom</button>
+</div>
+                                <p class="tj-coupon-msg" id="tj-kupon-msg" role="status">A hírlevélben kapott kódot itt tudod beváltani.</p>
+                            </div>
+
+                            <div class="tj-sum" id="tj-sum-1"></div>
+
+                            <div class="tj-bar" id="tj-bar">
+                                <div>
+                                    <div class="tj-bar-total" id="tj-bar-total">—</div>
+                                    <div class="tj-bar-sub" id="tj-bar-sub">Válassz turnust</div>
+                                </div>
+                                <button type="button" class="tj-next" id="tj-next">Tovább</button>
+                            </div>
+                        </div>
+
+                        <!-- ═════════ 2. LÉPÉS ═════════ -->
+                        <div class="tj-step" id="tj-step-2">
+                            <h3 class="tj-h">Kapcsolattartási adatok</h3>
+                            <p class="tj-h-sub">Erre a címre küldjük a visszaigazolást.</p>
+
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-szulo">Törvényes képviselő teljes neve</label>
+                                <input type="text" id="tj-szulo" class="tj-input" placeholder="Pl. Kovács Anna" autocomplete="name" required>
+                            </div>
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-email">Törvényes képviselő e-mail címe</label>
+                                <input type="email" id="tj-email" class="tj-input" placeholder="minta@email.hu" autocomplete="email" required>
+                            </div>
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-tel">Törvényes képviselő telefonszáma</label>
+                                <input type="tel" id="tj-tel" class="tj-input" placeholder="Pl. +36 20 123 4567" autocomplete="tel" required>
+                            </div>
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-irsz">Törvényes képviselő lakcíme</label>
+                                <div class="tj-addr">
+                                    <div><input type="text" id="tj-irsz" class="tj-input" placeholder="Irányítószám" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div>
+                                    <div><input type="text" id="tj-varos" class="tj-input" placeholder="Település" autocomplete="address-level2" required></div>
+                                </div>
+                                <input type="text" id="tj-utca" class="tj-input" placeholder="Utca, házszám" autocomplete="street-address" style="margin-top:10px;" required>
+                            </div>
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-megj">Allergia, különleges igény <span class="tj-opt-label">(nem kötelező)</span></label>
+                                <textarea id="tj-megj" class="tj-input" rows="3" maxlength="1000" placeholder="Pl. ételallergia, gyógyszer, egyéb fontos tudnivaló – kérjük, gyermekenként jelöld." style="resize: vertical; min-height: 80px;"></textarea>
+                            </div>
+                            <div class="tj-group">
+                                <label class="tj-label" for="tj-honnan">Kitől hallottatok rólunk? <span class="tj-opt-label">(nem kötelező)</span></label>
+                                <select id="tj-honnan" class="tj-input">
+                                    <option value="">Válassz egy lehetőséget</option>
+                                    <option>Ismerőstől / Baráttól</option>
+                                    <option>Facebook / Közösségi média</option>
+                                    <option>Keresőből (Google)</option>
+                                    <option>Szórólapról / Plakátról</option>
+                                    <option>Már voltunk korábban is</option>
+                                    <option>Egyéb</option>
+                                </select>
+                            </div>
+
+                            <div class="tj-sum" id="tj-sum-2"></div>
+
+                            <label class="tj-consent">
+                                <input type="checkbox" id="tj-consent" required>
+                                <span>Kijelentem, hogy a jelentkezés során megadott adatok a valóságnak megfelelnek. Elolvastam és elfogadom az <a href="#" onclick="openPolicyInModal('aszf.html'); return false;">Általános Szerződési Feltételeket (ÁSZF)</a> és a <a href="#" onclick="openPolicyInModal('jelentkezesi-feltetelek.html'); return false;">Jelentkezési és Lemondási Feltételeket</a>, valamint megismertem az <a href="#" onclick="openPolicyInModal('adatkezelesi-tajekoztato.html'); return false;">Adatkezelési Tájékoztatóban</a> foglaltakat. Tudomásul veszem, hogy a jelentkezés véglegesítéséhez gyermekenként <strong><span id="tj-eloleg-txt">30 000 Ft</span> előleg</strong> megfizetése szükséges, az előlegfizetésre vonatkozó feltételek szerint.</span>
+                            </label>
+
+                            <div class="tj-alert" id="tj-error" role="alert"></div>
+
+                            <button type="submit" id="tj-submit" class="cta-btn">Jelentkezés elküldése (fizetési kötelezettséggel jár) 🐬</button>
+                            <button type="button" class="tj-back" id="tj-back">← Vissza a gyerekek adataihoz</button>
+
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tj-decor r"><img src="eszti karakter.png" alt="" loading="lazy"></div>
+            </div>
+        </div>
+    </div>
+
+       <!-- sikeres jelentkezés -->
+    <div class="tj-modal" id="tj-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tj-modal-title">
+        <div class="tj-modal-card">
+            <div class="tj-modal-icon">🎉</div>
+            <h3 id="tj-modal-title">Megvan a helyetek!</h3>
+            <p id="tj-m-greet"></p>
+            <p>Ha bármi kérdésed van, írj nekünk bátran: <a href="mailto:dinamikus.delfinek@gmail.com">dinamikus.delfinek@gmail.com</a></p>
+            <p style="font-weight:800; color:var(--tj-navy);">Sok szeretettel várunk benneteket a táborba! 🐬<br><span style="font-weight:700; font-size:14px;">A Dinamikus Delfinek csapata</span></p>
+            <button type="button" id="tj-m-ok" class="cta-btn" style="width:auto; padding:10px 40px;">Rendben</button>
+        </div>
+    </div>
+
+    <!-- küldés közben -->
+    <div class="tj-loading" id="tj-loading" aria-live="polite">
+        <div class="tj-loading-card">
+            <div class="tj-anim">
+                <div class="tj-jx"><div class="tj-jy"><span>🐬</span></div></div>
+                <div class="tj-water"></div>
+            </div>
+            <div id="tj-loading-text">Küldés…</div>
+        </div>
+    </div>
+</section>
+
 <div class="dini-anchor" id="diniAnchor">
     <img src="Dinitabor.jpg" alt="Dini a delfin" class="floating-dini">
 </div>
@@ -4289,5 +4740,590 @@ footer.footer,body > footer.footer{overflow:visible}
 footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-events:none}
 @media(max-width:768px){footer.footer .footer-wave-photo{width:min(300px,80%);margin:-120px auto 34px;order:0}}
 </style>
+<script>
+(function () {
+    'use strict';
+
+    // ═══════════════════ BEÁLLÍTÁSOK ═══════════════════
+    var CFG = {
+        // Az Apps Script webapp címe (ide kerül a tabor_jelentkezes_backend.gs-t tartalmazó projekt deploy URL-je)
+        scriptURL: 'https://script.google.com/macros/s/AKfycbzmdcb9-fbAbNkwe55XwLcLdraVJJBZ-Go-RcOq17LmD9lvsvJFyp9lD1jhTboLiv90lw/exec',
+        recaptchaKey: '6Le-gActAAAAACV802jPZ4Vp29oz_6h-323HOtKq',
+
+        turnusok: [   // status: green | yellow | red | full  (a szerver, ha tudja, felülírja a szabad helyek alapján)
+            { id: '1', nev: 'I. tábori hét',  datum: '2027. július 12–16.', status: 'green' },
+            { id: '2', nev: 'II. tábori hét', datum: '2027. július 19–23.', status: 'green' }
+        ],
+        arAlap: 69900,        // Ft / turnus
+        kuponKedv: 5000,      // Ft / turnus, az első gyermekre (kuponnal)
+        testverKedv: 3000,    // Ft / turnus, ha van testvér: minden gyermekre jár (az első gyermekre csak kupon nélkül)
+        elolegOsszeg: 30000,  // Ft / gyermek, a jelentkezés után fizetendő előleg
+        maxGyerek: 5,
+        korMin: 6, korMax: 14, taborKezdete: '2027-07-12',   // csak figyelmeztetés, nem tiltás
+        pirosHatar: 5, sargaHatar: 12,                       // ennyi vagy kevesebb szabad helynél vált színt
+
+        // 48 órás előjelentkezés: ha be van kapcsolva, a nyilvános indulásig csak érvényes hírlevél-kóddal
+        // (link: ?elo=KÓD vagy ?kupon=KÓD, vagy a kód beírása a zárolt oldalon) lehet jelentkezni. A szerver is ellenőrzi.
+        zarolas: false,
+        nyilvanosNyil: '2027-01-20T10:00:00+01:00',
+        nyilvanosSzoveg: '2027. január 20. (szerda) 10:00'
+    };
+
+    var STATUS_TXT = { green: 'Szabad helyek', yellow: 'Korlátozott számú hely', red: 'Utolsó helyek', full: 'Betelt' };
+    var USZAS = [
+        ['Kezdő', 'Kezdő (vízhez szoktatást igényel / fél a mélyvíztől)'],
+        ['Középhaladó', 'Középhaladó (segédeszközzel vagy sekély vízben már magabiztos)'],
+        ['Haladó', 'Haladó (mélyvízbiztos, több úszásnemben úszik folyamatosan)']
+    ];
+
+    // ═══════════════════ SEGÉDEK ═══════════════════
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function ft(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0Ft'; }
+    function fmtDate(v) { var p = String(v || '').split('-'); return p.length === 3 ? p[0] + '. ' + p[1] + '. ' + p[2] + '.' : '–'; }
+    function turnusById(id) { for (var i = 0; i < CFG.turnusok.length; i++) if (CFG.turnusok[i].id === id) return CFG.turnusok[i]; return null; }
+    function param(name) { try { return new URLSearchParams(location.search).get(name) || ''; } catch (e) { return ''; } }
+
+    // <pricing>
+    // Árazás – a backend (tjSzamol_) UGYANEZT a logikát futtatja; a szerver számolása a mérvadó.
+    //  • az 1. gyermek: érvényes kuponnal turnusonként kuponKedv;
+    //    kupon nélkül, ha van testvér, turnusonként testverKedv; egyébként alapár
+    //  • a 2.+ gyermek: turnusonként testverKedv (a kupon rájuk nem vonatkozik)
+    //  → egy gyermekre soha nem vonódik össze két kedvezmény
+        function szamol(kids, kuponOk, cfg) {
+        var out = { kids: [], alap: 0, kedv: 0, vegosszeg: 0, eloleg: 0, turnusDb: 0, turnusEgyedi: 0 };
+        var van2 = kids.length > 1, egyedi = {};
+        kids.forEach(function (k, i) {
+            var n = k.turnusok.length, alap = n * cfg.arAlap, kedv = 0, tipus = '', eloleg = 0;
+            if (n > 0) {
+                if (i === 0 && kuponOk) { tipus = 'kupon'; kedv = n * cfg.kuponKedv; }
+                else if (i > 0 || van2) { tipus = 'testver'; kedv = n * cfg.testverKedv; }
+                eloleg = Math.min(cfg.elolegOsszeg, alap - kedv);   // gyermekenként, de a díjánál nem több
+            }
+            k.turnusok.forEach(function (id) { egyedi[id] = 1; });
+            out.kids.push({ n: n, alap: alap, kedv: kedv, tipus: tipus, fizetendo: alap - kedv, eloleg: eloleg });
+            out.alap += alap; out.kedv += kedv; out.turnusDb += n; out.eloleg += eloleg;
+        });
+        out.vegosszeg = out.alap - out.kedv;
+        out.turnusEgyedi = Object.keys(egyedi).length;
+        return out;
+    }
+    // </pricing>
+    // kuponkód: a szülő csak a 4 karaktert írja, a DINI- előtagot mi tesszük hozzá
+    function kuponNorm(v) {
+        v = String(v || '').toUpperCase().replace(/\s+/g, '').replace(/^DINI-?/, '');
+        return v.replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    }
+    function kuponTeljes(v) { var k = kuponNorm(v); return k ? 'DINI-' + k : ''; }
+    
+    // ═══════════════════ ÁLLAPOT ═══════════════════
+    var S = { kids: [], nextId: 1, kupon: { kod: '', st: 'none', msg: '' }, status: {}, step: 1, elo: kuponTeljes(param('elo') || param('kupon')) };
+    var lastTotal = '';
+
+    function newKid(from) {
+        var t = [];
+        if (from) from.turnusok.forEach(function (id) { if ((S.status[id] || {}).status !== 'full') t.push(id); });
+        return { id: S.nextId++, nev: '', szul: '', uszas: '', turnusok: t };
+    }
+
+    // ═══════════════════ GYERMEK-KÁRTYÁK ═══════════════════
+    function kidHtml(k, i) {
+        var opts = CFG.turnusok.map(function (t) {
+            var st = (S.status[t.id] || {}).status || t.status;
+            var sel = k.turnusok.indexOf(t.id) >= 0;
+            return '<label class="tj-opt' + (sel ? ' sel' : '') + '" data-status="' + st + '">' +
+                '<input type="checkbox" data-f="turnus" value="' + esc(t.id) + '"' + (sel ? ' checked' : '') + (st === 'full' ? ' disabled' : '') + '>' +
+                '<span class="tj-opt-main"><span class="tj-opt-day">' + esc(t.nev) + '</span><span class="tj-opt-time">' + esc(t.datum) + '</span></span>' +
+                '<span class="tj-opt-st">' + STATUS_TXT[st] + '</span></label>';
+        }).join('');
+        var uszas = '<option value="">Válassz egy szintet</option>' + USZAS.map(function (u) {
+            return '<option value="' + u[0] + '"' + (k.uszas === u[0] ? ' selected' : '') + '>' + u[1] + '</option>';
+        }).join('');
+        var tag = i === 0 ? '' : '<span class="tj-child-tag sib">testvérkedvezmény</span>';
+        var pre = 'tj-' + k.id + '-';
+        return '<div class="tj-child" data-id="' + k.id + '">' +
+            '<div class="tj-child-h"><div class="tj-child-t"><span class="tj-child-n">' + (i + 1) + '</span>Gyermek ' + tag + '</div>' +
+            (i > 0 ? '<button type="button" class="tj-child-del" data-del="1">Törlés ✕</button>' : '') + '</div>' +
+            '<div class="tj-group" data-g="nev"><label class="tj-label" for="' + pre + 'nev">Gyermek teljes neve</label>' +
+            '<input type="text" id="' + pre + 'nev" class="tj-input" data-f="nev" placeholder="Pl. Kovács Bence" maxlength="100" value="' + esc(k.nev) + '"><span class="tj-err"></span></div>' +
+            '<div class="tj-group" data-g="szul"><label class="tj-label" for="' + pre + 'szul">Születési idő</label>' +
+            '<input type="date" id="' + pre + 'szul" class="tj-input" data-f="szul" value="' + esc(k.szul) + '"><span class="tj-err"></span><div class="tj-hint" data-hint="1"></div></div>' +
+            '<div class="tj-group" data-g="uszas"><label class="tj-label" for="' + pre + 'uszas">Jelenlegi úszástudás</label>' +
+            '<select id="' + pre + 'uszas" class="tj-input" data-f="uszas">' + uszas + '</select><span class="tj-err"></span></div>' +
+            '<div class="tj-group" data-g="turnusok"><label class="tj-label">Melyik turnus(ok)ra jön?</label><div class="tj-opts">' + opts + '</div><span class="tj-err"></span></div>' +
+            '</div>';
+    }
+
+    function renderKids() {
+        $('tj-children').innerHTML = S.kids.map(kidHtml).join('');
+        S.kids.forEach(function (k) { var el = kidEl(k.id); if (el && k.szul) ageHint(el, k.szul); });
+        var full = S.kids.length >= CFG.maxGyerek;
+        $('tj-add').disabled = full;
+        $('tj-add-sub').textContent = full ? 'Egy jelentkezéssel legfeljebb ' + CFG.maxGyerek + ' gyermek adható meg' : 'Testvérkedvezmény: −' + ft(CFG.testverKedv) + ' turnusonként minden gyermekre';
+    }
+    function kidEl(id) { return document.querySelector('.tj-child[data-id="' + id + '"]'); }
+    function kidOf(el) { var c = el.closest('.tj-child'); if (!c) return null; var id = Number(c.getAttribute('data-id')); for (var i = 0; i < S.kids.length; i++) if (S.kids[i].id === id) return S.kids[i]; return null; }
+
+    function validDate(v) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return false;
+        var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+        return d.getFullYear() === +p[0] && d.getMonth() === +p[1] - 1 && d.getDate() === +p[2] && d <= new Date() && +p[0] >= 2000;
+    }
+    function korTabor(v) {
+        var p = v.split('-'), b = new Date(+p[0], +p[1] - 1, +p[2]), t = new Date(CFG.taborKezdete);
+        var a = t.getFullYear() - b.getFullYear(), m = t.getMonth() - b.getMonth();
+        if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+        return a;
+    }
+    function ageHint(card, v) {
+        var h = card.querySelector('[data-hint]');
+        if (!h) return;
+        if (!validDate(v)) { h.classList.remove('show'); return; }
+        var a = korTabor(v);
+        if (a < CFG.korMin || a > CFG.korMax) {
+            h.textContent = 'A tábor ' + CFG.korMin + '–' + CFG.korMax + ' éves gyerekeknek szól (a gyermek a tábor kezdetén ' + a + ' éves lesz). Ha szeretnétek jelentkezni, írj nekünk, és megnézzük.';
+            h.classList.add('show');
+        } else h.classList.remove('show');
+    }
+    function clearErr(group) { if (group) group.classList.remove('tj-invalid'); }
+
+    // ═══════════════════ ÖSSZEGZÉS ═══════════════════
+    function sumHtml(res) {
+        if (!res.turnusDb) return '<div class="tj-sum-empty">🐬 Válassz turnust, és itt azonnal látod a pontos díjat.</div>';
+        var h = '<div class="tj-s-head"><span class="tj-s-head-l"><span class="tj-s-icon">🏊</span><span class="tj-s-title">Összegzés</span></span><span class="tj-s-total">' + ft(res.vegosszeg) + '</span></div>';
+        S.kids.forEach(function (k, i) {
+            var r = res.kids[i];
+            var nev = esc(k.nev.trim() || (i + 1) + '. gyermek');
+            if (!r.n) { h += '<div class="tj-s-kid"><div class="tj-s-kid-h"><span>' + nev + '</span><span>–</span></div><div class="tj-s-turnus">Még nincs turnus kiválasztva</div></div>'; return; }
+            h += '<div class="tj-s-kid"><div class="tj-s-kid-h"><span>' + nev + '</span><span>' + ft(r.fizetendo) + '</span></div>';
+            if (validDate(k.szul)) h += '<div class="tj-s-turnus">Születési idő: ' + fmtDate(k.szul) + '</div>';
+            h += '<div class="tj-s-turnus">' + k.turnusok.map(function (id) { var t = turnusById(id); return esc(t.nev + ' (' + t.datum + ')'); }).join('<br>') + '</div>';
+            h += '<div class="tj-s-row"><span>' + r.n + ' × ' + ft(CFG.arAlap) + '</span><strong>' + ft(r.alap) + '</strong></div>';
+            if (r.kedv) {
+                h += '<div class="tj-s-row disc"><span>' + (r.tipus === 'kupon' ? 'Kuponkedvezmény' : 'Testvérkedvezmény') + ' (' + r.n + ' × ' + ft(r.tipus === 'kupon' ? CFG.kuponKedv : CFG.testverKedv) + ')</span><strong>−' + ft(r.kedv) + '</strong></div>';
+            }
+            h += '</div>';
+        });
+        h += '<div class="tj-s-totals">';
+        if (res.kedv) {
+            h += '<div class="tj-s-row strike"><span>Alapár összesen</span><strong>' + ft(res.alap) + '</strong></div>';
+            h += '<div class="tj-s-row disc"><span>Kedvezmények összesen</span><strong>−' + ft(res.kedv) + '</strong></div>';
+        }
+        h += '<div class="tj-s-row"><span><strong>Fizetendő összesen</strong></span><strong>' + ft(res.vegosszeg) + '</strong></div>';
+                var elGy = res.kids.filter(function (r) { return r.n > 0; }).length;
+        h += '<div class="tj-s-row dep"><span>Foglalási előleg (' + elGy + ' gyermek × ' + ft(CFG.elolegOsszeg) + ')</span><strong>' + ft(res.eloleg) + '</strong></div></div>';
+        if ($('tj-kupon').value.trim() && S.kupon.st !== 'ok') h += '<p class="tj-s-warn">A kuponkód még nincs beváltva: nyomd meg a „Beváltom” gombot, hogy beleszámítsuk.</p>';
+                h += '<p class="tj-s-note">A hely biztosításához <strong>gyermekenként ' + ft(CFG.elolegOsszeg) + ' előleg</strong> szükséges. A fizetés részleteit a visszaigazoló e-mailben küldjük. Egy gyermekre egyszerre csak egy kedvezmény jár. A végső összeget a jelentkezés elküldésekor a szerver is ellenőrzi.</p>';
+        return h;
+    }
+
+    function renderSummary() {
+        var res = szamol(S.kids, S.kupon.st === 'ok', CFG);
+        var html = sumHtml(res);
+        $('tj-sum-1').innerHTML = html;
+        $('tj-sum-2').innerHTML = html;
+        var total = res.turnusDb ? ft(res.vegosszeg) : '—';
+        var bt = $('tj-bar-total');
+        bt.textContent = total;
+        $('tj-bar-sub').textContent = res.turnusDb ? S.kids.length + ' gyermek · ' + res.turnusEgyedi + ' turnus' + (res.kedv ? ' · −' + ft(res.kedv) : '') : 'Válassz turnust';
+        if (total !== lastTotal && lastTotal) { bt.classList.remove('tj-bump'); void bt.offsetWidth; bt.classList.add('tj-bump'); }
+        lastTotal = total;
+        return res;
+    }
+
+    // ═══════════════════ SZERVER-KAPCSOLAT ═══════════════════
+        function api(action, data, timeoutMs) {
+        var fd = new FormData();
+        fd.append('formTipus', 'tabor');
+        fd.append('action', action);
+        Object.keys(data || {}).forEach(function (k) { fd.append(k, data[k]); });
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 60000) : null;
+        return fetch(CFG.scriptURL, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) { return r.text(); })
+            .then(function (t) {
+                if (timer) clearTimeout(timer);
+                try { return JSON.parse(t); }
+                catch (e) { console.error('A szerver nem JSON-t adott vissza:', t.slice(0, 500)); var ne = new Error('nem-json'); ne.timeout = true; throw ne; }
+            })
+            .catch(function (err) {
+                if (timer) clearTimeout(timer);
+                if (err && err.name === 'AbortError') { var te = new Error('timeout'); te.timeout = true; throw te; }
+                throw err;
+            });
+    }
+    function getToken() {
+        return new Promise(function (res) {
+            var done = false;
+            function fin(v) { if (!done) { done = true; res(v || ''); } }
+            setTimeout(function () { fin(''); }, 8000);
+            if (!window.grecaptcha || !window.grecaptcha.ready) { fin(''); return; }
+            window.grecaptcha.ready(function () {
+                window.grecaptcha.execute(CFG.recaptchaKey, { action: 'submit' }).then(fin).catch(function () { fin(''); });
+            });
+        });
+    }
+
+    // szabad helyek → színes jelölők
+    function loadAllapot() {
+        api('allapot', {}).then(function (r) {
+            if (!r || !r.turnusok) return;
+            CFG.turnusok.forEach(function (t) {
+                var x = r.turnusok[t.id];
+                if (!x || x.szabad === null || x.szabad === undefined) return;
+                var st = x.szabad <= 0 ? 'full' : x.szabad <= CFG.pirosHatar ? 'red' : x.szabad <= CFG.sargaHatar ? 'yellow' : 'green';
+                S.status[t.id] = { status: st, szabad: x.szabad };
+            });
+            S.kids.forEach(function (k) { k.turnusok = k.turnusok.filter(function (id) { return (S.status[id] || {}).status !== 'full'; }); });
+            renderKids(); renderSummary();
+        }).catch(function () { /* a statikus jelölők maradnak */ });
+    }
+
+    // ═══════════════════ KUPONKÓD ═══════════════════
+    var KUPON_ALAP = 'A hírlevélben kapott kódot itt tudod beváltani.';
+    function renderCoupon() {
+        var box = $('tj-coupon'), msg = $('tj-kupon-msg'), btn = $('tj-kupon-btn');
+        box.classList.toggle('ok', S.kupon.st === 'ok');
+        box.classList.toggle('bad', S.kupon.st === 'hiba');
+        msg.textContent = S.kupon.msg || KUPON_ALAP;
+        btn.disabled = S.kupon.st === 'checking';
+        btn.textContent = S.kupon.st === 'checking' ? 'Ellenőrzés…' : S.kupon.st === 'ok' ? 'Törlés' : 'Beváltom';
+    }
+    function setCoupon(st, kod, msg) { S.kupon = { kod: kod || '', st: st, msg: msg || '' }; renderCoupon(); renderSummary(); }
+
+    function checkCoupon() {
+        var kod = $('tj-kupon').value.trim().toUpperCase();
+        if (!kod) { setCoupon('none'); return Promise.resolve(true); }
+        setCoupon('checking', kod, 'Ellenőrizzük a kódot…');
+        return api('kupon', { kupon: kod }).then(function (r) {
+            if (r && r.valid) {
+                setCoupon('ok', kod, '✓ Érvényes kuponkód!');
+                return true;
+            }
+            setCoupon('hiba', kod, (r && r.message) || 'Ez a kuponkód nem érvényes. Ha nincs kódod, töröld a mezőt.');
+            return false;
+        }).catch(function () {
+            setCoupon('hiba', kod, 'Most nem sikerült ellenőrizni a kódot. Próbáld újra egy perc múlva.');
+            return false;
+        });
+    }
+
+    // ═══════════════════ LÉPÉSEK ═══════════════════
+    function goTo(n, noScroll) {
+        S.step = n;
+        $('tj-step-1').classList.toggle('active', n === 1);
+        $('tj-step-2').classList.toggle('active', n === 2);
+        document.querySelectorAll('.tj-pstep').forEach(function (p) { p.classList.toggle('active', Number(p.getAttribute('data-s')) <= n); });
+        $('tj-pline').classList.toggle('on', n === 2);
+        renderSummary();
+        if (!noScroll) $('tj-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () {
+            var t = n === 1 ? document.querySelector('#tj-children input[data-f="nev"]') : $('tj-szulo');
+            if (t) t.focus({ preventScroll: true });
+        }, 450);
+    }
+
+    function validateStep1() {
+        var firstBad = null;
+        S.kids.forEach(function (k) {
+            var card = kidEl(k.id), errs = {};
+            if (k.nev.trim().length < 2) errs.nev = 'Add meg a gyermek teljes nevét.';
+            if (!validDate(k.szul)) errs.szul = 'Add meg a születési időt (érvényes, múltbeli dátum).';
+            if (!k.uszas) errs.uszas = 'Válaszd ki a gyermek úszástudását.';
+            if (!k.turnusok.length) errs.turnusok = 'Válassz legalább egy turnust.';
+            ['nev', 'szul', 'uszas', 'turnusok'].forEach(function (g) {
+                var grp = card.querySelector('[data-g="' + g + '"]');
+                grp.classList.toggle('tj-invalid', !!errs[g]);
+                grp.querySelector('.tj-err').textContent = errs[g] || '';
+                if (errs[g] && !firstBad) firstBad = grp;
+            });
+        });
+        if (firstBad) {
+            firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var f = firstBad.querySelector('input:not([type=checkbox]), select');
+            if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 350);
+        }
+        return !firstBad;
+    }
+
+    // ═══════════════════ KÜLDÉS ═══════════════════
+    function showLoading(t) { $('tj-loading-text').textContent = t || 'Küldés…'; $('tj-loading').classList.add('active'); }
+    function hideLoading() { $('tj-loading').classList.remove('active'); }
+    function showError(msg) { var e = $('tj-error'); e.textContent = msg; e.classList.add('show'); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+    function submitForm(ev) {
+        ev.preventDefault();
+        $('tj-error').classList.remove('show');
+        if (!validateStep1()) { goTo(1); return; }
+        var form = $('tj-form');
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        var payload = {
+            kupon: S.kupon.st === 'ok' ? S.kupon.kod : '',
+            elo: S.elo,
+            gyerekek: S.kids.map(function (k) { return { nev: k.nev.trim(), szul: k.szul, uszas: k.uszas, turnusok: k.turnusok }; }),
+            szulo: {
+                nev: $('tj-szulo').value.trim(), email: $('tj-email').value.trim(), telefon: $('tj-tel').value.trim(),
+                lakcim: [$('tj-irsz').value.trim(), $('tj-varos').value.trim()].filter(Boolean).join(' ') + ', ' + $('tj-utca').value.trim()
+            },
+            megjegyzes: $('tj-megj').value.trim(),
+            honnan: $('tj-honnan').value
+        };
+
+        var btn = $('tj-submit'), original = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Biztonsági ellenőrzés és küldés…';
+        showLoading('Jelentkezés küldése…');
+        function reset() { hideLoading(); btn.disabled = false; btn.textContent = original; }
+
+                getToken().then(function (token) {
+            if (!token) { var te = new Error('A biztonsági ellenőrzés (reCAPTCHA) nem töltődött be. Frissítsd az oldalt, és próbáld újra.'); te.server = true; throw te; }
+            return api('jelentkezes', { payload: JSON.stringify(payload), recaptcha_token: token, nyilatkozat: 'Elfogadva' }, 60000);
+        }).then(function (r) {
+            reset();
+            if (r && r.result === 'success') {
+    try { showSuccess(r); } catch (e) { console.error('showSuccess hiba:', e); $('tj-modal').hidden = false; }
+    return;
+}
+            var err = new Error((r && r.message) || 'Szerveroldali hiba történt.');
+            err.code = r && r.code; err.server = true;
+            throw err;
+        }).catch(function (err) {
+            reset();
+            if (err && err.code === 'kupon') {
+                setCoupon('hiba', 'DINI-' + kuponNorm($('tj-kupon').value), err.message);
+                goTo(1);
+                return;
+            }
+            if (err && err.code === 'hely') loadAllapot();
+            if (err && err.timeout) {
+                showError('A szerver most lassan válaszol, ezért nem tudjuk, megérkezett-e a jelentkezés. Mielőtt újra elküldenéd, nézd meg a postaládádat (a spam mappát is): ha megjött a visszaigazoló e-mail, a jelentkezésed rendben van. Ha 10 percen belül nem érkezik levél, írj nekünk: dinamikus.delfinek@gmail.com');
+                return;
+            }
+            console.error('Jelentkezés hiba:', err);
+            showError(err && err.server ? err.message : 'Nem sikerült elküldeni a jelentkezést. Ellenőrizd az internetkapcsolatot, és próbáld újra. Ha többször nem megy, írj nekünk: dinamikus.delfinek@gmail.com');
+        });
+    }
+
+        function showSuccess(r) {
+        function setTxt(id, t) { var e = $(id); if (e) e.textContent = t; }
+        var calc = szamol(S.kids, S.kupon.st === 'ok', CFG);
+        var szulo = $('tj-szulo') ? $('tj-szulo').value.trim() : '';
+        var email = $('tj-email') ? $('tj-email').value.trim() : '';
+        var db = (r.gyerekek && r.gyerekek.length) || S.kids.length;
+        var total = r.osszesen != null ? r.osszesen : calc.vegosszeg;
+        var elo = r.eloleg != null ? r.eloleg : calc.eloleg;
+
+        setTxt('tj-m-greet',
+            (szulo ? 'Kedves ' + szulo + '! ' : '') +
+            'Megkaptuk a jelentkezést, és nagyon örülünk, hogy ' + (db > 1 ? 'a gyerekekkel' : 'a gyermekeddel') + ' együtt velünk töltitek a nyarat. ' +
+            'A visszaigazoló levelet ' + (email ? 'a ' + email + ' címre' : 'a megadott címre') + ' küldtük. Ha pár percen belül nem érkezik meg, nézd meg a spam mappát is.');
+        setTxt('tj-m-id', r.azonosito || '');
+        setTxt('tj-m-total', ft(total));
+        setTxt('tj-m-eloleg', ft(elo));
+        setTxt('tj-m-eloleg-note', db > 1 ? '(gyermekenként ' + ft(CFG.elolegOsszeg) + ')' : '');
+
+        var kidsEl = $('tj-m-kids');
+        if (kidsEl) kidsEl.innerHTML = (r.gyerekek || []).map(function (g) {
+            return '• ' + esc(g.nev) + ' – ' + esc(g.turnusok) + ' (' + ft(g.fizetendo) + ')';
+        }).join('<br>');
+
+        $('tj-modal').hidden = false;
+        var ok = $('tj-m-ok'); if (ok) ok.focus();
+    }
+
+    function resetAll() {
+        $('tj-modal').hidden = true;
+        $('tj-form').reset();
+        S.nextId = 1; S.kids = [newKid()];
+        S.kupon = { kod: '', st: 'none', msg: '' };
+        renderKids(); renderCoupon(); lastTotal = ''; renderSummary();
+        goTo(1);
+        loadAllapot();
+    }
+
+    // ═══════════════════ ZÁROLÁS / ELŐJELENTKEZÉS ═══════════════════
+    function initGate() {
+        var open = new Date(CFG.nyilvanosNyil).getTime();
+        if (!CFG.zarolas || Date.now() >= open) return;
+
+        $('tj-wrap').hidden = true; $('tj-lock').hidden = false; $('tj-notice').hidden = true;
+        $('tj-open-text').textContent = CFG.nyilvanosSzoveg;
+
+        function unlock(early) {
+            $('tj-lock').hidden = true; $('tj-wrap').hidden = false; $('tj-notice').hidden = false;
+            if (early) {
+                var n = $('tj-notice');
+                n.classList.add('star');
+                n.textContent = '⭐ Előjelentkezés: hírlevél-feliratkozóként elsőként jelentkezhetsz, 48 órával a nyilvános indulás előtt.';
+            }
+        }
+        function tryCode(kod) {
+            var msg = $('tj-elo-msg'), btn = $('tj-elo-btn');
+            kod = kuponTeljes(kod);
+            if (!kod) { msg.textContent = 'Add meg a hírlevélben kapott kódot.'; return; }
+            btn.disabled = true; msg.textContent = 'Ellenőrizzük…';
+            api('elo', { elo: kod }).then(function (r) {
+                btn.disabled = false;
+                if (r && r.valid) { S.elo = kod; unlock(true); }
+                else { S.elo = ''; msg.textContent = (r && r.message) || 'Ez a kód nem érvényes.'; }
+            }).catch(function () { btn.disabled = false; msg.textContent = 'Most nem sikerült ellenőrizni, próbáld újra.'; });
+        }
+        $('tj-elo-btn').addEventListener('click', function () { tryCode($('tj-elo').value); });
+        $('tj-elo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryCode(this.value); } });
+        if (S.elo) tryCode(S.elo);   // a hírlevél-linkről érkezők automatikusan belépnek
+
+        function tick() {
+            var d = Math.max(0, open - Date.now());
+            if (d <= 0) { if ($('tj-wrap').hidden) unlock(false); return; }
+            var v = { d: Math.floor(d / 864e5), h: Math.floor(d % 864e5 / 36e5), m: Math.floor(d % 36e5 / 6e4), s: Math.floor(d % 6e4 / 1e3) };
+            Object.keys(v).forEach(function (u) { $('tj-count').querySelector('[data-u="' + u + '"]').textContent = v[u]; });
+            setTimeout(tick, 1000);
+        }
+        tick();
+    }
+
+    // ═══════════════════ MEGJELENÍTÉS (az admin felület kapcsolója szerint) ═══════════════════
+    // A szerver "allapot" válasza mondja meg, látszódjon-e a jelentkezés, és milyen dátumokkal, árakkal.
+    // Ha nincs engedélyezve (vagy a szerver nem érhető el), marad a feliratkozó űrlap.
+    function alkalmaz(r) {
+        var ids = Object.keys(r.turnusok).sort(function (a, b) { return a - b; });
+        CFG.turnusok = ids.map(function (id) { return { id: id, nev: r.turnusok[id].nev, datum: r.turnusok[id].datum, status: 'green' }; });
+        Object.keys(r.arak || {}).forEach(function (k) { CFG[k] = r.arak[k]; });
+        CFG.zarolas = r.mod === 'kod';
+        if (r.nyilvanosNyil) {
+            CFG.nyilvanosNyil = r.nyilvanosNyil;
+            CFG.nyilvanosSzoveg = new Date(r.nyilvanosNyil).toLocaleString('hu-HU', { timeZone: 'Europe/Budapest', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', hour: '2-digit', minute: '2-digit' });
+        }
+        CFG.taborKezdete = r.turnusok[ids[0]].kezdet || CFG.taborKezdete;
+    }
+
+    function atir() {
+        function set(id, html) { var e = $(id); if (e) e.innerHTML = html; }
+        var lista = CFG.turnusok.map(function (t) { return esc(t.datum.replace(/^\d{4}\. /, '')); }).join(' · ');
+        document.querySelectorAll('a[href="#jelentkezes"], .h-badge').forEach(function (a) {
+            a.innerHTML = a.innerHTML.replace('🔔 ', '').replace('Feliratkozás', 'Jelentkezés');
+        });
+        set('sz-hero-datum', lista);
+        set('sz-idopontok', '<span style="font-size:40px;">📅</span><h4 style="font-family:\'Baloo 2\',cursive; font-size:22px; color:#031640; margin-top:10px;">A 2027-es tábor időpontjai</h4>' +
+            CFG.turnusok.map(function (t) { return '<p style="color:#334155; font-size:17px; margin-top:8px;"><strong>' + esc(t.nev) + ':</strong> ' + esc(t.datum) + '</p>'; }).join(''));
+        set('sz-ar-lbl', 'Tábori díj');
+        set('sz-ar', ft(CFG.arAlap) + '/hét');
+        set('sz-ar-note', 'Testvérkedvezmény: ' + ft(CFG.testverKedv) + ' / hét');
+        set('sz-cta-note', 'Pár perc az egész, a díjat azonnal látod.');
+    }
+
+    function nyisd() {
+        var hirlevel = $('jelentkezes'), uj = $('tabor-jelentkezes');
+        if (hirlevel) { hirlevel.hidden = true; hirlevel.id = 'hirlevel'; }
+        uj.id = 'jelentkezes'; uj.hidden = false;
+        set_eloleg();
+        atir();
+        indit();
+        if (location.hash === '#jelentkezes' || S.elo) uj.scrollIntoView();
+    }
+    function set_eloleg() { var e = $('tj-eloleg-txt'); if (e) e.textContent = ft(CFG.elolegOsszeg); }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!$('tj-form') || !$('tabor-jelentkezes')) return;
+        api('allapot', {}, 30000).then(function (r) {
+            if (!r || r.result !== 'success' || !r.turnusok || !r.mod || r.mod === 'rejtett') return;
+            alkalmaz(r);
+            nyisd();
+        }).catch(function () { /* marad a feliratkozás */ });
+    });
+
+    // ═══════════════════ INDÍTÁS ═══════════════════
+    function indit() {
+
+        S.kids = [newKid()];
+        renderKids(); renderCoupon(); renderSummary(); initGate();
+
+        // gyermek-kártyák eseményei (delegálva, mert újrarajzoljuk őket)
+        var kidsEl = $('tj-children');
+        kidsEl.addEventListener('input', function (e) {
+            var f = e.target.getAttribute('data-f');
+            if (!f || f === 'turnus') return;
+            var k = kidOf(e.target); if (!k) return;
+            k[f] = e.target.value;
+            clearErr(e.target.closest('.tj-group'));
+            if (f === 'szul') ageHint(e.target.closest('.tj-child'), k.szul);
+            renderSummary();
+        });
+        kidsEl.addEventListener('change', function (e) {
+            var t = e.target, f = t.getAttribute('data-f'), k = kidOf(t);
+            if (!k || !f) return;
+            if (f === 'turnus') {
+                var card = t.closest('.tj-child');
+                k.turnusok = Array.prototype.map.call(card.querySelectorAll('input[data-f="turnus"]:checked'), function (c) { return c.value; });
+                t.closest('.tj-opt').classList.toggle('sel', t.checked);
+                clearErr(t.closest('.tj-group'));
+            } else { k[f] = t.value; clearErr(t.closest('.tj-group')); }
+            renderSummary();
+        });
+        kidsEl.addEventListener('click', function (e) {
+            if (!e.target.closest('[data-del]')) return;
+            var k = kidOf(e.target); if (!k) return;
+            S.kids = S.kids.filter(function (x) { return x !== k; });
+            renderKids(); renderSummary();
+        });
+
+        $('tj-add').addEventListener('click', function () {
+            if (S.kids.length >= CFG.maxGyerek) return;
+            var k = newKid(S.kids[0]);
+            S.kids.push(k);
+            renderKids(); renderSummary();
+            var card = kidEl(k.id);
+            if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { var i = card.querySelector('input[data-f="nev"]'); if (i) i.focus({ preventScroll: true }); }, 400); }
+        });
+
+        // kupon
+        var kInput = $('tj-kupon');
+        $('tj-kupon-btn').addEventListener('click', function () {
+            if (S.kupon.st === 'ok') { kInput.value = ''; setCoupon('none'); return; }
+            checkCoupon();
+        });
+        kInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkCoupon(); } });
+        kInput.addEventListener('input', function () {
+            kInput.value = kuponNorm(kInput.value);
+            if (S.kupon.st === 'ok' || S.kupon.st === 'hiba') setCoupon('none'); else renderSummary();
+        });
+        var pre = param('kupon');
+                if (pre) { kInput.value = kuponNorm(pre); checkCoupon(); }
+
+        // lépések
+        $('tj-next').addEventListener('click', function () {
+            if (!validateStep1()) return;
+            var kod = kInput.value.trim();
+            var p = (kod && S.kupon.st !== 'ok') ? checkCoupon() : Promise.resolve(true);
+            p.then(function (ok) {
+                if (!ok) { $('tj-coupon').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+                goTo(2);
+            });
+        });
+        $('tj-back').addEventListener('click', function () { goTo(1); });
+
+        // irányítószám → település
+        $('tj-irsz').addEventListener('blur', function () {
+            var irsz = this.value.trim();
+            if (!/^\d{4}$/.test(irsz)) return;
+            fetch('https://api.zippopotam.us/HU/' + irsz)
+                .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+                .then(function (d) { var p = d && d.places && d.places[0] && d.places[0]['place name']; if (p && !$('tj-varos').value) $('tj-varos').value = p; })
+                .catch(function () { /* kézzel kitölthető */ });
+        });
+
+        $('tj-form').addEventListener('submit', submitForm);
+        $('tj-m-ok').addEventListener('click', resetAll);
+
+        loadAllapot();
+
+        // belépő animáció
+        var box = $('tj-box');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { box.classList.add('in'); ob.disconnect(); } }, { threshold: 0.08 }).observe(box);
+        } else box.classList.add('in');
+    }
+})();
+</script>
 </body>
 </html>
