@@ -4865,7 +4865,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!root || !form) return;
 
     var step2 = document.getElementById('form-step-2');
-    var prices = {
+    // Az árakat az admin felület Beállítások → Úszás füle adja (lásd lent); ezek csak tartalékértékek
+    var prices = window.DD_ARAK = {
         1: { disc: 14000, base: 17000 },
         2: { disc: 20000, base: 26000 }
     };
@@ -5091,5 +5092,37 @@ footer.footer,body > footer.footer{overflow:visible}
 footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-events:none}
 @media(max-width:768px){footer.footer .footer-wave-photo{width:min(300px,80%);margin:-120px auto 34px;order:0}}
 </style>
+<script>
+// Élő úszás díjak az admin felületről. Ha nem érhető el, a fenti beírt árak maradnak.
+(function () {
+    var URL_ARAK = 'https://script.google.com/macros/s/AKfycbzN_jtvLpxinx7v2Dt-4E4eRAommOACGvhB_4avv_ncvp8m_zs9iv7O641jQG_PNSCO5g/exec?publikus=arak';
+    var KULCS = 'dd_uszas_arak';
+    function ft(n) { return n.toLocaleString('hu-HU') + ' Ft'; }
+    function ervenyes(u) {
+        return u && [u.d1, u.d2, u.a1, u.a2].every(function (n) { return Number.isInteger(n) && n > 0 && n < 1000000; }) && u.a1 >= u.d1 && u.a2 >= u.d2;
+    }
+    function kiir(u) {
+        var kartyak = document.querySelectorAll('.price-card-v2');
+        [[u.d1, u.a1], [u.d2, u.a2]].forEach(function (ar, i) {
+            var k = kartyak[i];
+            if (!k) return;
+            k.querySelector('.price-amount-v2').firstChild.textContent = ft(ar[0]) + ' ';
+            k.querySelector('.price-base-note').textContent = 'Alapár: ' + ft(ar[1]) + ' / hó';
+            if (window.DD_ARAK) { window.DD_ARAK[i + 1].disc = ar[0]; window.DD_ARAK[i + 1].base = ar[1]; }
+        });
+        var nap = document.querySelector('.day-checkbox:checked');
+        if (nap) nap.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    try { var mentett = JSON.parse(localStorage.getItem(KULCS)); if (ervenyes(mentett)) kiir(mentett); } catch (e) {}
+    fetch(URL_ARAK)
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+            if (!r || !r.ok || !ervenyes(r.uszas)) return;
+            kiir(r.uszas);
+            try { localStorage.setItem(KULCS, JSON.stringify(r.uszas)); } catch (e) {}
+        })
+        .catch(function () {});
+})();
+</script>
 </body>
 </html>
