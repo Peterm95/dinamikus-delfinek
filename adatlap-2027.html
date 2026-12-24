@@ -683,7 +683,15 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
     function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
-    function param(n) { try { return (new URLSearchParams(location.search).get(n) || '').trim(); } catch (e) { return ''; } }
+    // az előre kitöltő adatok a # utáni részben jönnek (azt a böngésző nem küldi el a szervernek), a ?-es forma is működik
+    var PARAMS = (function () {
+        try {
+            var p = new URLSearchParams(location.search);
+            new URLSearchParams(location.hash.slice(1)).forEach(function (v, k) { p.set(k, v); });
+            return p;
+        } catch (e) { return null; }
+    })();
+    function param(n) { return PARAMS ? (PARAMS.get(n) || '').trim() : ''; }
     function radio(name) { var c = document.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ''; }
     function grpOf(el) { return el.closest('.grp'); }
     function turnusById(id) { for (var i = 0; i < CFG.turnusok.length; i++) if (CFG.turnusok[i].id === id) return CFG.turnusok[i]; return null; }
@@ -802,7 +810,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
     }
 
     /* ═══════════════════ MENTÉS (csak az adott böngészőlapban) ═══════════════════ */
-    var KEY = 'dd-adatlap-2027-' + (S.az || 'x');
+    var KEY = 'dd-adatlap-2027-' + (S.az || param('gyerek') || 'x');
     function save() {
         try {
             var o = {};
@@ -1080,6 +1088,29 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
     };
 
     /* ═══════════════════ INDÍTÁS ═══════════════════ */
+    // a turnusok neve és dátuma az admin felület "Szezon beállítások" értékeiből jön (ha nem elérhető, marad a fenti)
+    function frissitTurnusok() {
+        var fd = new FormData();
+        fd.append('formTipus', 'tabor'); fd.append('action', 'turnusok');
+        fetch('https://script.google.com/macros/s/AKfycbzmdcb9-fbAbNkwe55XwLcLdraVJJBZ-Go-RcOq17LmD9lvsvJFyp9lD1jhTboLiv90lw/exec', { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (r) {
+                if (!r || r.result !== 'success' || !r.turnusok) return;
+                var ids = Object.keys(r.turnusok).sort(function (x, y) { return x - y; });
+                var uj = ids.map(function (id) { return { id: id, nev: r.turnusok[id].nev, datum: r.turnusok[id].datum }; });
+                var regi = CFG.turnusok.map(function (t) { return t.id + t.nev + t.datum; }).join();
+                if (r.turnusok[ids[0]].kezdet) CFG.taborKezdete = r.turnusok[ids[0]].kezdet;
+                if (uj.map(function (t) { return t.id + t.nev + t.datum; }).join() === regi) return;
+                var jelolt = qa('#turnus-tiles input:checked').map(function (c) { return c.value; });
+                CFG.turnusok = uj;
+                buildTurnus();
+                qa('#turnus-tiles input').forEach(function (c) { c.checked = jelolt.indexOf(c.value) >= 0; });
+                if (S.pre.turnus) tagLabel(document.querySelector('#turnus-tiles input'), false);
+                renderWelcome(); ageHint();
+            })
+            .catch(function () {});
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         buildTurnus(); buildHealth();
         qa('a[data-doc]').forEach(function (a) {
@@ -1090,6 +1121,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
         restore();
         renderWelcome(); renderSteps(); ageHint(); syncUI();
         goTo(1, { noScroll: true });
+        frissitTurnusok();
 
         var form = $('adatlap');
         form.addEventListener('submit', function (e) { e.preventDefault(); });
