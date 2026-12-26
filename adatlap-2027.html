@@ -365,6 +365,22 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
 .infobox > span { font-size: 24px; line-height: 1.2; }
 .infobox b { display: block; font-family: 'Baloo 2', cursive; font-size: 15.5px; margin-bottom: 2px; }
 @media (max-width: 560px) { .sec { margin-bottom: 22px; } .sec-t { font-size: 14px; } .sec-h h3 { font-size: 17.5px; } }
+.panel[data-p="5"] .sec { background: #fff; border: 2px solid var(--line); border-radius: 22px; padding: 16px; margin-bottom: 16px; }
+.panel[data-p="5"] .sec .grp:last-child, .panel[data-p="5"] .sec .policy:last-of-type, .panel[data-p="5"] .sec > .note:last-child { margin-bottom: 0; }
+.panel[data-p="5"] .sec-h { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--sky-lt); }
+.d-p { display: block; margin-bottom: 8px; }
+.d-p:last-child { margin-bottom: 0; }
+.tudni { background: var(--sky-lt); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+.tudni-h { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+.tudni .sec-t { margin-bottom: 8px; }
+.tudni .sec-t:last-child { margin-bottom: 0; }
+@media (max-width: 560px) { .panel[data-p="5"] .sec { padding: 14px 12px; } }
+.more { margin: 4px 0 12px; }
+.more summary { cursor: pointer; font-weight: 800; font-size: 14px; color: var(--blue-royal); padding: 8px 0; }
+.more[open] summary { margin-bottom: 6px; }
+.panel[data-p="5"] .sec > .more:last-child, .panel[data-p="5"] .sec .grp:last-child > .more { margin-bottom: 0; }
+.pt { display: block; position: relative; padding-left: 14px; margin-top: 6px; }
+.pt::before { content: "•"; position: absolute; left: 0; color: var(--blue-royal); }
 </style>
 </head>
 <body>
@@ -503,6 +519,15 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
                                 <label class="tile"><input type="radio" name="volt" value="Nem" data-save><span><span class="t1">Nem, most jön először</span></span></label>
                             </div>
                             <span class="err"></span></div>
+
+                        <div class="grp" id="g-swim"><label class="lbl">Mennyire tud úszni a gyermek?</label>
+                            <div class="tiles">
+                                <label class="tile"><input type="radio" name="swim" value="Nem tud úszni" data-save><span><span class="t1">Nem tud úszni</span></span></label>
+                                <label class="tile"><input type="radio" name="swim" value="Néhány métert úszik" data-save><span><span class="t1">Néhány métert úszik</span></span></label>
+                                <label class="tile"><input type="radio" name="swim" value="Biztosan úszik" data-save><span><span class="t1">Biztosan úszik</span></span></label>
+                            </div>
+                            <span class="err"></span>
+                        </div>
                     </section>
 
                     <!-- ═══ 3. EGÉSZSÉG ═══ -->
@@ -560,9 +585,9 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
                             <p class="sec-q">Vállaljuk, hogy kizárólag olyan, pozitív hangulatú felvételeket használunk fel, amelyek a gyermekek méltóságát és jó hírnevét tiszteletben tartják. Nyilvános felületen a gyermek nevét nem tüntetjük fel.</p>
                             <div class="grp" id="g-media">
                                 <div class="tiles">
-                                    <label class="tile"><input type="radio" name="media" value="Igen, hozzájárulok a felvételek elkészítéséhez, valamint azok zárt (szülői) és nyilvános (Facebook, Instagram, weboldal) felületeken történő megjelenítéséhez." data-save><span><span class="t1">Igen, hozzájárulok</span><span class="t2">A felvételek elkészítéséhez, valamint azok zárt (szülői) és nyilvános (Facebook, Instagram, weboldal) felületeken történő megjelenítéséhez.</span></span></label>
-                                    <label class="tile"><input type="radio" name="media" value="Csak a felvételek elkészítéséhez és zárt (szülői) felületen történő megosztásához járulok hozzá; nyilvános közzétételhez nem." data-save><span><span class="t1">Csak zárt, szülői felületen</span><span class="t2">Nem járulok hozzá a gyermekemről készült felvételek nyilvános közzétételéhez. <em>Tájékoztatás: gondoskodunk róla, hogy a gyermek arca a nyilvános felületeken ne legyen azonosítható.</em></span></span></label>
-                                    <label class="tile"><input type="radio" name="media" value="Nem járulok hozzá a gyermekemről készült azonosítható felvételek közzétételéhez sem zárt, sem nyilvános felületen." data-save><span><span class="t1">Egyáltalán nem járulok hozzá</span><span class="t2">A gyermekről azonosítható felvétel se zárt, se nyilvános felületen ne kerüljön közzétételre.</span></span></label>
+                                    <label class="tile"><input type="radio" name="media" value="Igen, hozzájárulok a felvételek elkészítéséhez, valamint azok zárt (szülői) és nyilvános (Facebook, Instagram, weboldal) felületeken történő megjelenítéséhez." data-save><span><span class="t1">Igen, hozzájárulok</span><span class="t2">Felvétel készülhet, és megjelenhet zárt szülői és nyilvános felületen (Facebook, Instagram, weboldal).</span></span></label>
+                                    <label class="tile"><input type="radio" name="media" value="Csak a felvételek elkészítéséhez és zárt (szülői) felületen történő megosztásához járulok hozzá; nyilvános közzétételhez nem." data-save><span><span class="t1">Csak zárt, szülői felületen</span><span class="t2">Nem járulok hozzá a nyilvános közzétételhez. A nyilvános felületeken gondoskodunk róla, hogy a gyermek arca ne legyen azonosítható.</span></span></label>
+                                    <label class="tile"><input type="radio" name="media" value="Nem járulok hozzá a gyermekemről készült azonosítható felvételek közzétételéhez sem zárt, sem nyilvános felületen." data-save><span><span class="t1">Egyáltalán nem járulok hozzá</span><span class="t2">Azonosítható felvétel sem zárt, sem nyilvános felületen nem jelenhet meg.</span></span></label>
                                 </div>
                                 <span class="err"></span>
                             </div>
@@ -572,8 +597,10 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
                         <div class="sec sec-health">
                             <div class="sec-h"><span>🩺</span><h3>Egészségügyi adatok kezelése</h3></div>
                             <div class="grp" id="g-health">
-                                <label class="policy"><input type="checkbox" id="decl-health" data-save data-name="Nyilatkozat 3 - Egészségügyi adatok kezelése (kifejezett hozzájárulás)"><span>Kifejezetten hozzájárulok a gyermek TAJ-számának és egészségügyi adatainak (pl. allergia, diéta, betegségek, gyógyszerek) kezeléséhez, kizárólag a tábor biztonságos lebonyolítása és az esetleges egészségügyi ellátás érdekében.</span></label>
-                                <p class="note">Az adatokat csak a táborban dolgozó oktatók, illetve szükség esetén az ellátó egészségügyi szolgálat ismerheti meg, a kezelés részleteit az <a href="#" onclick="openPolicy('adatkezelesi-tajekoztato.html'); return false;">Adatkezelési Tájékoztató</a> tartalmazza. A hozzájárulás bármikor visszavonható; ennek hiányában a gyermek biztonságos ellátását nem tudjuk biztosítani, így a tábori részvétel nem lehetséges.</p>
+                                <label class="policy"><input type="checkbox" id="decl-health" data-save data-name="Nyilatkozat 3 - Egészségügyi adatok kezelése (kifejezett hozzájárulás)"><span>Kifejezetten hozzájárulok a gyermek TAJ-számának és egészségügyi adatainak (pl. allergia, diéta, betegség, gyógyszer) kezeléséhez, kizárólag a tábor biztonsága és az esetleges ellátás érdekében.</span></label>
+                                <details class="more"><summary>Ki látja az adatokat?</summary>
+<p class="note">Az adatokat csak a táborban dolgozó oktatók, illetve szükség esetén az ellátó egészségügyi szolgálat ismerheti meg, a kezelés részleteit az <a href="#" onclick="openPolicy('adatkezelesi-tajekoztato.html'); return false;">Adatkezelési Tájékoztató</a> tartalmazza. A hozzájárulás bármikor visszavonható; ennek hiányában a gyermek biztonságos ellátását nem tudjuk biztosítani, így a tábori részvétel nem lehetséges.</p>
+</details>
                                 <span class="err"></span>
                             </div>
                         </div>
@@ -592,18 +619,19 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
 
                         <div class="sec">
                             <div class="sec-h"><span>🏊</span><h3>Tábori programok és egészség</h3></div>
-                            <div class="grp" id="g-swim"><label class="lbl">Mennyire tud úszni a gyermek?</label>
-                                <div class="tiles">
-                                    <label class="tile"><input type="radio" name="swim" value="Nem tud úszni" data-save><span><span class="t1">Nem tud úszni</span></span></label>
-                                    <label class="tile"><input type="radio" name="swim" value="Néhány métert úszik" data-save><span><span class="t1">Néhány métert úszik</span></span></label>
-                                    <label class="tile"><input type="radio" name="swim" value="Biztosan úszik" data-save><span><span class="t1">Biztosan úszik</span></span></label>
-                                </div>
-                                <span class="err"></span>
-                            </div>
+                            <details class="more"><summary>Jó tudni: kullancs és állatok</summary>
+<div class="tudni"><div class="tudni-h">Jó tudni</div>
                             <p class="sec-t"><b>Kullancs:</b> a kullancs terjesztette agyvelőgyulladás védőoltással megelőzhető, de az oltás a Lyme-kór ellen nem véd. Ezért kullancsriasztó, napi ellenőrzés és a kullancs azonnali eltávolítása szükséges.</p>
                             <p class="sec-t"><b>Állatok:</b> a tábor egyik napján lovaskocsizunk, és a gyerekek állatot simogatnak. Ilyenkor harapás, karmolás vagy fertőzés előfordulhat, utána kezet kell mosni.</p>
+                            </div>
+</details>
                             <div class="grp" id="g-camp">
-                                <label class="policy"><input type="checkbox" id="decl-camp" data-save data-name="Nyilatkozat 6 - Tábori programok és egészségi alkalmasság"><span>Törvényes képviselőként kijelentem, hogy gyermekem egészségi állapota alapján a táborban részt vehet. Beteg vagy fertőző tüneteket mutató gyermeket nem viszek a táborba, a változást azonnal jelzem. Hozzájárulok, hogy részt vegyen az úszásoktatáson, a vízi és sorversenyeken, a lovaskocsizáson, valamint mentőmellényben a sárkányhajózáson. Sürgős esetben elsősegélyben részesülhet, és mentő hívható hozzá, amiről azonnal értesítenek. A fenti tájékoztatást, valamint a programról, az ellátásról és az étkezésről szóló tájékoztatást megismertem.</span></label>
+                                <label class="policy"><input type="checkbox" id="decl-camp" data-save data-name="Nyilatkozat 6 - Tábori programok és egészségi alkalmasság"><span>Törvényes képviselőként kijelentem, hogy:
+<span class="pt">gyermekem egészségi állapota alapján részt vehet a táborban;</span>
+<span class="pt">betegen vagy fertőző tünetekkel nem viszem, a változást azonnal jelzem;</span>
+<span class="pt">hozzájárulok, hogy részt vegyen úszásoktatáson, vízi és sorversenyeken, lovaskocsizáson, és mentőmellényben sárkányhajózáson;</span>
+<span class="pt">sürgős esetben elsősegélyt kaphat és mentő hívható hozzá, erről azonnal értesítenek;</span>
+<span class="pt">a fenti, valamint a programról, ellátásról és étkezésről szóló tájékoztatást megismertem.</span></span></label>
                                 <span class="err"></span>
                             </div>
                         </div>
@@ -679,7 +707,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
             { id: '2', nev: 'II. tábori hét', datum: '2027. július 19–23.' }
         ],
         korMin: 6, korMax: 14, taborKezdete: '2027-07-12',
-        nyilatkozatVerzio: '2027-2',   // ha a nyilatkozatok szövegét módosítod, növeld: így visszakereshető, ki melyik szöveget fogadta el
+        nyilatkozatVerzio: '2027-3',   // ha a nyilatkozatok szövegét módosítod, növeld: így visszakereshető, ki melyik szöveget fogadta el
         // a Házirendek linkjei; amelyik üres, az sima szövegként jelenik meg (link nélkül)
         docs: { hazirend: 'https://docs.google.com/forms/d/1SlxRqm015GYOZDW6D80gq7YQaQ4v-gXH_-QHXyh-9lc/printform', aqua: '' }
     };
@@ -884,6 +912,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
             add($('g-addr'), (!$('addr-same').checked && (!/^\d{4}$/.test(val('c-irsz')) || !val('c-varos') || !val('c-utca'))) ? 'Add meg a gyermek teljes lakcímét.' : '');
             add($('g-turnus'), !qa('#turnus-tiles input:checked').length ? 'Válaszd ki legalább az egyik tábori hetet.' : '');
             add($('g-volt'), !radio('volt') ? 'Jelöld be, járt-e már nálunk a gyermek.' : '');
+            add($('g-swim'), !radio('swim') ? 'Kérjük, add meg, mennyire tud úszni a gyermek.' : '');
         }
         if (n === 3) {
             HEALTH.forEach(function (h, i) {
@@ -911,7 +940,6 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
             add($('g-media'), !radio('media') ? 'Kérjük, válassz a fénykép- és videófelvételekre vonatkozó lehetőségek közül.' : '');
             add($('g-health'), !$('decl-health').checked ? 'Az egészségügyi adatok kezeléséhez a kifejezett hozzájárulás a biztonságos ellátáshoz szükséges.' : '');
             add($('g-decl'), !qa('.decl').every(function (c) { return c.checked; }) ? 'A jelentkezéshez mind a négy pontot el kell fogadni.' : '');
-            add($('g-swim'), !radio('swim') ? 'Kérjük, add meg, mennyire tud úszni a gyermek.' : '');
             add($('g-camp'), !$('decl-camp').checked ? 'A jelentkezéshez ezt a nyilatkozatot is el kell fogadni.' : '');
         }
         return L;
