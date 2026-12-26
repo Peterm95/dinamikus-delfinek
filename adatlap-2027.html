@@ -552,7 +552,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
                     <!-- ═══ 5. NYILATKOZATOK ═══ -->
                     <section class="panel" data-p="5">
                         <h2 class="p-title">Nyilatkozatok</h2>
-                        <p class="p-desc">Három rövid rész: fényképezés, egészségügyi adatok, feltételek. Kérjük, figyelmesen olvasd el őket.</p>
+                        <p class="p-desc">Négy rövid rész: fényképezés, egészségügyi adatok, feltételek, tábori programok. Kérjük, figyelmesen olvasd el őket.</p>
 
                         <div class="sec">
                             <div class="sec-h"><span>📸</span><h3>Fénykép- és videófelvétel hozzájárulás</h3></div>
@@ -590,7 +590,23 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
                             </div>
                         </div>
 
-                        <div class="infobox"><span>📄</span><div><b>Tudnivaló a tábor első napjára</b>A jogszabály által előírt, legfeljebb 4 napnál nem régebbi szülői egészségügyi nyilatkozatot (fertőző betegségektől mentes állapotról) a tábor első napján, papír alapon aláírva kell átadni.</div></div>
+                        <div class="sec">
+                            <div class="sec-h"><span>🏊</span><h3>Tábori programok és egészség</h3></div>
+                            <div class="grp" id="g-swim"><label class="lbl">Mennyire tud úszni a gyermek?</label>
+                                <div class="tiles">
+                                    <label class="tile"><input type="radio" name="swim" value="Nem tud úszni" data-save><span><span class="t1">Nem tud úszni</span></span></label>
+                                    <label class="tile"><input type="radio" name="swim" value="Néhány métert úszik" data-save><span><span class="t1">Néhány métert úszik</span></span></label>
+                                    <label class="tile"><input type="radio" name="swim" value="Biztosan úszik" data-save><span><span class="t1">Biztosan úszik</span></span></label>
+                                </div>
+                                <span class="err"></span>
+                            </div>
+                            <p class="sec-t"><b>Kullancs:</b> a kullancs terjesztette agyvelőgyulladás védőoltással megelőzhető, de az oltás a Lyme-kór ellen nem véd. Ezért kullancsriasztó, napi ellenőrzés és a kullancs azonnali eltávolítása szükséges.</p>
+                            <p class="sec-t"><b>Állatok:</b> a tábor egyik napján lovaskocsizunk, és a gyerekek állatot simogatnak. Ilyenkor harapás, karmolás vagy fertőzés előfordulhat, utána kezet kell mosni.</p>
+                            <div class="grp" id="g-camp">
+                                <label class="policy"><input type="checkbox" id="decl-camp" data-save data-name="Nyilatkozat 6 - Tábori programok és egészségi alkalmasság"><span>Törvényes képviselőként kijelentem, hogy gyermekem egészségi állapota alapján a táborban részt vehet. Beteg vagy fertőző tüneteket mutató gyermeket nem viszek a táborba, a változást azonnal jelzem. Hozzájárulok, hogy részt vegyen az úszásoktatáson, a vízi és sorversenyeken, a lovaskocsizáson, valamint mentőmellényben a sárkányhajózáson. Sürgős esetben elsősegélyben részesülhet, és mentő hívható hozzá, amiről azonnal értesítenek. A fenti tájékoztatást, valamint a programról, az ellátásról és az étkezésről szóló tájékoztatást megismertem.</span></label>
+                                <span class="err"></span>
+                            </div>
+                        </div>
                     </section>
 
                     <div class="alert" id="alert" role="alert"></div>
@@ -663,7 +679,7 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
             { id: '2', nev: 'II. tábori hét', datum: '2027. július 19–23.' }
         ],
         korMin: 6, korMax: 14, taborKezdete: '2027-07-12',
-        nyilatkozatVerzio: '2027-1',   // ha a nyilatkozatok szövegét módosítod, növeld: így visszakereshető, ki melyik szöveget fogadta el
+        nyilatkozatVerzio: '2027-2',   // ha a nyilatkozatok szövegét módosítod, növeld: így visszakereshető, ki melyik szöveget fogadta el
         // a Házirendek linkjei; amelyik üres, az sima szövegként jelenik meg (link nélkül)
         docs: { hazirend: 'https://docs.google.com/forms/d/1SlxRqm015GYOZDW6D80gq7YQaQ4v-gXH_-QHXyh-9lc/printform', aqua: '' }
     };
@@ -895,6 +911,8 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
             add($('g-media'), !radio('media') ? 'Kérjük, válassz a fénykép- és videófelvételekre vonatkozó lehetőségek közül.' : '');
             add($('g-health'), !$('decl-health').checked ? 'Az egészségügyi adatok kezeléséhez a kifejezett hozzájárulás a biztonságos ellátáshoz szükséges.' : '');
             add($('g-decl'), !qa('.decl').every(function (c) { return c.checked; }) ? 'A jelentkezéshez mind a négy pontot el kell fogadni.' : '');
+            add($('g-swim'), !radio('swim') ? 'Kérjük, add meg, mennyire tud úszni a gyermek.' : '');
+            add($('g-camp'), !$('decl-camp').checked ? 'A jelentkezéshez ezt a nyilatkozatot is el kell fogadni.' : '');
         }
         return L;
     }
@@ -1037,6 +1055,8 @@ footer .small { opacity: .4; font-size: 12px; margin-top: 14px; display: block; 
         put('Média hozzájárulás nyilatkozat', radio('media'));
         qa('.decl').forEach(function (c) { put(c.getAttribute('data-name'), 'Elfogadva'); });
         put($('decl-health').getAttribute('data-name'), 'Elfogadva');
+        put($('decl-camp').getAttribute('data-name'), 'Elfogadva');
+        put('Gyermek úszástudása', radio('swim'));
         put('Nyilatkozatok szövegének verziója', CFG.nyilatkozatVerzio);
 
         var btn = $('btn-next'), orig = btn.textContent;
