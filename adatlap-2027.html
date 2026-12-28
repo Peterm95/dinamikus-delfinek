@@ -546,11 +546,11 @@ nav .nav-brand span { font-family: 'Caveat Brush', cursive; font-weight: 400; fo
                             <div class="tiles" id="turnus-tiles"></div>
                             <span class="err"></span></div>
 
-                        <div class="grp" id="g-swim"><label class="lbl">Mennyire tud úszni a gyermek?</label>
+                        <div class="grp" id="g-swim"><label class="lbl">Jelenlegi úszástudás</label>
                             <div class="tiles">
-                                <label class="tile"><input type="radio" name="swim" value="Nem tud úszni" data-save><span><span class="t1">Nem tud úszni</span></span></label>
-                                <label class="tile"><input type="radio" name="swim" value="Néhány métert úszik" data-save><span><span class="t1">Néhány métert úszik</span></span></label>
-                                <label class="tile"><input type="radio" name="swim" value="Biztosan úszik" data-save><span><span class="t1">Biztosan úszik</span></span></label>
+                                <label class="tile"><input type="radio" name="swim" value="Kezdő" data-save><span><span class="t1">Kezdő</span><span class="t2">Vízhez szoktatást igényel, vagy fél a mélyvíztől</span></span></label>
+                                <label class="tile"><input type="radio" name="swim" value="Középhaladó" data-save><span><span class="t1">Középhaladó</span><span class="t2">Segédeszközzel vagy sekély vízben már magabiztos</span></span></label>
+                                <label class="tile"><input type="radio" name="swim" value="Haladó" data-save><span><span class="t1">Haladó</span><span class="t2">Mélyvízbiztos, több úszásnemben úszik folyamatosan</span></span></label>
                             </div>
                             <span class="err"></span>
                         </div>
@@ -807,6 +807,8 @@ nav .nav-brand span { font-family: 'Caveat Brush', cursive; font-weight: 400; fo
         setPre('p-irsz', param('irsz') || (a && a.irsz)); setPre('p-varos', param('varos') || (a && a.varos)); setPre('p-utca', param('utca') || (a && a.utca));
         setPre('s-name', param('szulo2')); setPre('s-email', param('email2')); setPre('s-tel', param('tel2'));
         setPre('c-name', param('gyerek')); setPre('c-nick', param('becenev')); setPre('c-birth', param('szul')); setPre('c-mother', param('anya'));
+        var u = param('uszas');
+        qa('input[name="swim"]').forEach(function (r) { if (r.value === u) { r.checked = true; S.pre.swim = 1; tagLabel(r, false); } });
         var t = param('turnus');
         if (t) {
             t.split(/[,;]/).forEach(function (id) {
@@ -945,7 +947,7 @@ nav .nav-brand span { font-family: 'Caveat Brush', cursive; font-weight: 400; fo
             add(G('c-taj'), val('c-taj').replace(/\D/g, '').length !== 9 ? 'A TAJ-szám 9 számjegyből áll.' : '');
             add($('g-addr'), (!$('addr-same').checked && (!/^\d{4}$/.test(val('c-irsz')) || !val('c-varos') || !val('c-utca'))) ? 'Add meg a gyermek teljes lakcímét.' : '');
             add($('g-turnus'), !qa('#turnus-tiles input:checked').length ? 'Válaszd ki legalább az egyik tábori hetet.' : '');
-            add($('g-swim'), !radio('swim') ? 'Kérjük, add meg, mennyire tud úszni a gyermek.' : '');
+            add($('g-swim'), !radio('swim') ? 'Válaszd ki a gyermek úszástudását.' : '');
             add($('g-volt'), !radio('volt') ? 'Jelöld be, járt-e már nálunk a gyermek.' : '');
         }
         if (n === 3) {
