@@ -3326,7 +3326,7 @@ nav.mock-bar.rd-top .cta-btn{visibility:hidden}
 #miert-minket .why-us-grid .stat-card:nth-child(2){--c:#fff3bf;transition-delay:.15s}
 #miert-minket .why-us-grid .stat-card:nth-child(3){--c:#38bdf8;transition-delay:.3s}
 .js-anim #miert-minket .why-us-grid:not(.in-view) .stat-card{--peel:0px}
-@media(hover:hover){#miert-minket .why-us-grid.in-view .stat-card:hover{--peel:32px;transition-delay:0s}}
+@media(hover:hover){#miert-minket .why-us-grid.in-view .stat-card:hover{--peel:16px;transition-delay:0s}}
 @media(max-width:640px){
 #miert-minket .why-us-grid .stat-card{--r:56px;--peel:9px;padding:4px 6px 16px!important}
 #miert-minket .why-us-grid .stat-title{max-width:80px}
@@ -3334,19 +3334,19 @@ nav.mock-bar.rd-top .cta-btn{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){#miert-minket .why-us-grid .stat-card{transition:none}}
 /* mindegyik matrica más méretű, és más sarkán pöndörödik fel */
-#miert-minket .why-us-grid .stat-card:nth-child(1){--a:135deg;--kx:1.4142;--ky:1.4142;--r:117px;--peel:21px;width:234px!important;height:234px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(2){--a:180deg;--kx:0;--ky:2;--r:88px;--peel:15px;width:176px!important;height:176px!important;margin-top:52px}
-#miert-minket .why-us-grid .stat-card:nth-child(3){--a:0deg;--kx:0;--ky:-2;--r:102px;--peel:17px;width:204px!important;height:204px!important;margin-top:-14px}
-#miert-minket .why-us-grid .stat-card:nth-child(1) .stat-number{font-size:66px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-number{font-size:48px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(1){--a:135deg;--kx:1.4142;--ky:1.4142;--r:98px;--peel:10px;width:196px!important;height:196px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(2){--a:180deg;--kx:0;--ky:2;--r:76px;--peel:8px;width:152px!important;height:152px!important;margin-top:44px}
+#miert-minket .why-us-grid .stat-card:nth-child(3){--a:0deg;--kx:0;--ky:-2;--r:86px;--peel:9px;width:172px!important;height:172px!important;margin-top:-12px}
+#miert-minket .why-us-grid .stat-card:nth-child(1) .stat-number{font-size:56px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-number{font-size:42px!important}
 #miert-minket .why-us-grid .stat-card:nth-child(2) .stat-title{max-width:112px}
 @media(max-width:640px){
 #miert-minket .why-us-grid{gap:4px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(1){--r:62px;--peel:11px;width:124px!important;height:124px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(2){--r:51px;--peel:8px;width:102px!important;height:102px!important;margin-top:40px;padding:6px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(3){--r:57px;--peel:9px;width:114px!important;height:114px!important;margin-top:-8px}
-#miert-minket .why-us-grid .stat-card:nth-child(1) .stat-number{font-size:40px!important}
-#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-number{font-size:28px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(1){--r:58px;--peel:6px;width:116px!important;height:116px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(2){--r:47px;--peel:5px;width:94px!important;height:94px!important;margin-top:34px;padding:6px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(3){--r:51px;--peel:5px;width:102px!important;height:102px!important;margin-top:-6px}
+#miert-minket .why-us-grid .stat-card:nth-child(1) .stat-number{font-size:36px!important}
+#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-number{font-size:26px!important}
 #miert-minket .why-us-grid .stat-card:nth-child(1) .stat-title{max-width:92px;font-size:10.5px!important}
 #miert-minket .why-us-grid .stat-card:nth-child(2) .stat-title{max-width:72px;font-size:9.5px!important}
 #miert-minket .why-us-grid .stat-card:nth-child(2) .mi,#miert-minket .why-us-grid .stat-card:nth-child(2) .star-pop{width:22px;height:22px}
@@ -3354,6 +3354,15 @@ nav.mock-bar.rd-top .cta-btn{visibility:hidden}
 /* úszóiskola: Dini befelé néz és a blokkon belül táncol */
 #uszoiskola .decor-avatar{right:60px!important;top:-30px!important;transform:scaleX(-1) rotate(8deg)!important}
 @media(max-width:640px){#uszoiskola .decor-avatar{right:30px!important;top:-44px!important;width:100px!important}}
+
+/* matricák feljebb + Google link */
+@media(min-width:641px){#miert-minket .why-us-grid .stat-card:nth-child(3) .stat-number{font-size:50px!important}}
+#miert-minket{padding-top:64px!important}
+@media(max-width:640px){#miert-minket{padding-top:30px!important}}
+#miert-minket .why-us-grid .stat-card .g-link{position:absolute;inset:0;z-index:3;border-radius:50%}
+#miert-minket .why-us-grid .stat-card .g-link:focus-visible{outline:3px solid #0a3075;outline-offset:3px}
+#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+#miert-minket .why-us-grid .stat-card:nth-child(2) .stat-title::after{content:' ↗'}
 </style>
 </head>
 <body>
@@ -3451,12 +3460,13 @@ nav.mock-bar.rd-top .cta-btn{visibility:hidden}
             <div class="stat-card">
     <div class="stat-number"><span data-count="5">5</span><span class="star-pop">⭐</span></div>
     <div class="stat-title">Szülői Google értékelés</div>
+                <a class="g-link" href="https://www.google.com/maps/place/Dinamikus+Delfinek+SE+-+Gyermek+úszásoktatás+Győr/@47.684042,17.5954724,15.2z/data=!4m8!3m7!1s0x476b957134d60fcd:0x9c13372e94d173d8!8m2!3d47.6888067!4d17.6110023!9m1!1b1!16s%2Fg%2F11nr5jv72v" target="_blank" rel="noopener" aria-label="Szülői értékelések megnyitása a Google-ben (új lapon)"></a>
                 <div class="stat-desc">A szülők bizalma a legfontosabb visszajelzés számunkra.</div>
             </div>
             
             <div class="stat-card">
-    <div class="stat-number"><span data-count="2018" data-from="2000">2018</span> óta</div>
-    <div class="stat-title">Gyerekek szolgálatában</div>
+    <div class="stat-number"><span data-count="10" data-from="0">10</span>+</div>
+    <div class="stat-title">év tapasztalat</div>
                 <div class="stat-desc">Több év tapasztalat és folyamatos fejlődés.</div>
             </div>
             
