@@ -2991,17 +2991,17 @@ nav .nav-link:hover::after,nav .nav-link.mock-on::after{clip-path:inset(0 0 0 0)
 .review-grid>div{background:#fff8d6!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:34px 28px 40px!important;rotate:-2deg;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
 .review-grid>div:nth-child(2){background:#e0f2fe!important;rotate:1.6deg;margin-top:22px}
 .review-grid>div:nth-child(3){rotate:-1deg}
-@media(min-width:769px){
+
 .team-grid .team-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 18px!important}
 .team-grid .team-card::before,.team-grid .team-card::after{display:none!important}
 .team-grid .team-avatar{width:220px!important;height:220px!important;border:0!important;box-shadow:none!important;background:#e0f2fe!important;border-radius:46% 54% 58% 42%/52% 44% 56% 48%!important;overflow:hidden;margin-left:auto!important;margin-right:auto!important}
 .team-grid .team-avatar img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
 .team-grid .team-card:nth-child(2) .team-avatar{background:#fff3bf!important;border-radius:56% 44% 42% 58%/44% 56% 44% 56%!important}
-.team-grid .team-name{font-family:'Caveat Brush',cursive!important;font-weight:400!important;font-size:2.1rem!important}}
+.team-grid .team-name{font-family:'Caveat Brush',cursive!important;font-weight:400!important;font-size:2.1rem!important}
 .champ-kids{display:none!important}
 
 /* oktatók: polaroidok */
-@media(min-width:769px){
+
 #csapatunk .team-grid{gap:40px!important;align-items:start}
 #csapatunk .team-card{background:#fff!important;border:0!important;border-radius:3px!important;box-shadow:0 14px 34px rgba(10,48,117,.14)!important;backdrop-filter:none!important;padding:14px 14px 22px!important;rotate:-1.6deg}
 #csapatunk .team-card:nth-child(2){rotate:1.4deg;margin-top:20px}
@@ -3009,7 +3009,7 @@ nav .nav-link:hover::after,nav .nav-link.mock-on::after{clip-path:inset(0 0 0 0)
 #csapatunk .team-card .team-avatar{width:100%!important;height:auto!important;aspect-ratio:4/3.3;border-radius:0!important;background:linear-gradient(#e0f2fe 0 68%,#38bdf8 68%,#0a7fd0)!important;margin:0 0 14px!important}
 #csapatunk .team-card:nth-child(2) .team-avatar{background:linear-gradient(#fff3bf 0 68%,#38bdf8 68%,#0a7fd0)!important;border-radius:0!important}
 #csapatunk .team-card .team-avatar img{object-fit:contain;object-position:bottom}
-}
+
 #csapatunk .team-card{position:relative!important;overflow:visible!important}#csapatunk .team-card::after{content:''!important;display:block!important;position:absolute!important;top:-15px!important;left:50%!important;right:auto!important;bottom:auto!important;width:130px!important;height:32px!important;margin-left:-65px!important;background:rgba(245,196,0,.8)!important;transform:rotate(-4deg)!important;border-radius:0!important;opacity:1!important;z-index:6}
 #csapatunk .team-card:nth-child(even)::after{background:rgba(56,189,248,.7)!important}
 
@@ -3268,6 +3268,71 @@ svg.df-link{display:none!important}
 /* lekerekített menü, mint a főoldalon */
 nav.mock-bar,nav.mock-bar.mock-small,nav.mock-bar.mock-clear,nav.mock-bar .mock-navwet{border-radius:100px!important}
 nav.mock-bar .nav-logo::before{display:none!important}
+
+/* ===== 2. kör: menü, hero, számok, telefonos egységesítés ===== */
+nav.mock-bar,nav.mock-bar.mock-small,nav.mock-bar.mock-clear{top:16px!important;left:16px!important;right:16px!important;width:auto!important;max-width:1160px;margin:0 auto!important;height:75px;box-sizing:border-box;padding:0!important;display:flex;align-items:center}
+nav.mock-bar .nav-flex{width:100%;padding:0 12px!important}
+@media(max-width:768px){
+nav.mock-bar,nav.mock-bar.mock-small,nav.mock-bar.mock-clear{height:60px}
+nav.mock-bar .nav-flex{padding:0 10px!important;gap:6px!important}
+nav.mock-bar .mock-logo{width:38px!important;height:38px!important}
+nav.mock-bar .nav-brand-name{font-size:15px!important}nav.mock-bar .nav-brand-name .mock-tabor{font-size:18px!important}
+nav.mock-bar.rd-top .cta-btn{visibility:hidden}
+}
+.hero{justify-content:flex-start!important;padding-top:128px!important}
+.hero .container{transform:none!important}
+.hero .hero-overlay{background:linear-gradient(180deg,rgba(6,30,80,.78) 0,rgba(6,30,80,.5) 40%,rgba(6,30,80,.12) 68%,rgba(6,30,80,.2) 100%)!important}
+.hero h1.h-headline{display:flex!important;flex-direction:column;align-items:center;margin:0 0 14px!important}
+.hero h1.h-headline span{order:-1;font-size:24px!important;line-height:1.1;background:#f5c400;color:#061e50!important;-webkit-text-fill-color:#061e50!important;text-shadow:none!important;padding:4px 18px 6px;margin:0 0 16px;rotate:-2.5deg;animation:none!important;-webkit-mask:none!important;mask:none!important;clip-path:none!important}
+.hero .h-sub{max-width:520px;margin:0 auto 22px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-shadow:0 1px 10px rgba(3,16,44,.85),0 0 3px rgba(3,16,44,.6)}
+@media(max-width:640px){
+.hero{padding-top:104px!important}
+.hero h1.h-headline{font-size:40px!important;line-height:1.08!important}
+.hero h1.h-headline span{font-size:19px!important;margin-bottom:14px}
+.hero .h-sub{font-size:15px!important;line-height:1.55!important;max-width:290px;margin-bottom:18px!important}
+.hero .hero-btn-group{gap:2px!important}
+.hero .cta-btn-secondary{font-size:14px!important}
+}
+/* számok: három matrica egy sorban */
+.why-us-grid{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:56px!important;margin-bottom:64px!important}
+.why-us-grid .stat-card{flex:0 0 auto;box-sizing:border-box;width:200px!important;height:200px!important;border-radius:50%!important;border:7px solid #fff!important;padding:12px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px rgba(10,48,117,.2)!important;rotate:-6deg}
+.why-us-grid .stat-card:nth-child(1){background:#f5c400!important}
+.why-us-grid .stat-card:nth-child(2){background:#fff8d6!important;rotate:4deg;margin-top:22px}
+.why-us-grid .stat-card:nth-child(3){background:#38bdf8!important;rotate:-3deg}
+.why-us-grid .stat-card+.stat-card{border:7px solid #fff!important}
+.why-us-grid .stat-number{display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:'Caveat Brush',cursive!important;font-weight:400!important;font-size:56px!important;line-height:1!important;margin:0!important;color:#061e50!important;-webkit-text-fill-color:#061e50!important}
+.why-us-grid .stat-title{font-size:13px!important;line-height:1.25!important;margin:6px 0 0!important;max-width:140px}
+.why-us-grid .stat-desc{display:none!important}
+@media(max-width:640px){
+.why-us-grid{gap:6px!important;margin-bottom:40px!important}
+.why-us-grid .stat-card{width:112px!important;height:112px!important;border-width:5px!important;padding:6px!important}
+.why-us-grid .stat-card+.stat-card{border-width:5px!important}
+.why-us-grid .stat-number{font-size:32px!important;gap:1px}
+.why-us-grid .stat-number .mi,.why-us-grid .star-pop{width:26px;height:26px}
+.why-us-grid .stat-title{font-size:10px!important;margin-top:3px!important;max-width:88px}
+/* oktatók telefonon */
+#csapatunk .m-carousel{padding-top:28px!important}
+#csapatunk .team-card:nth-child(2){margin-top:0}
+}
+/* szögletesebb lapok a lekerekített dobozok helyett */
+.tabor-premium-box,.unified-info-panel,.unified-info-panel .panel-left,.unified-info-panel .panel-right,.dayflow-note{border-radius:4px!important}
+/* számok: finoman felpöndörödő matricaszél */
+@property --peel{syntax:'<length>';inherits:true;initial-value:0px}
+#miert-minket .why-us-grid .stat-card{--r:100px;--peel:18px;--d:calc(var(--r) - var(--peel));position:relative!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;isolation:isolate;filter:drop-shadow(0 10px 14px rgba(10,48,117,.22));transition:--peel .8s cubic-bezier(.3,.7,.3,1)}
+#miert-minket .why-us-grid .stat-card::before,#miert-minket .why-us-grid .stat-card::after{all:unset;content:''!important;display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;box-sizing:border-box!important;border-radius:50%!important;pointer-events:none}
+#miert-minket .why-us-grid .stat-card::before{z-index:-1;background:var(--c)!important;border:7px solid #fff!important;-webkit-mask-image:linear-gradient(135deg,#000 calc(50% + var(--d)),transparent calc(50% + var(--d) + 1px));mask-image:linear-gradient(135deg,#000 calc(50% + var(--d)),transparent calc(50% + var(--d) + 1px))}
+#miert-minket .why-us-grid .stat-card::after{z-index:2;background:linear-gradient(135deg,#fff calc(50% - var(--r)),#f3f6fb calc(50% - var(--d) - 9px),#c5d0e2 calc(50% - var(--d)))!important;transform:translate(calc(var(--d) * 1.4142),calc(var(--d) * 1.4142))!important;-webkit-mask-image:linear-gradient(135deg,#000 calc(50% - var(--d) - 1px),transparent calc(50% - var(--d)));mask-image:linear-gradient(135deg,#000 calc(50% - var(--d) - 1px),transparent calc(50% - var(--d)))}
+#miert-minket .why-us-grid .stat-card:nth-child(1){--c:#f5c400}
+#miert-minket .why-us-grid .stat-card:nth-child(2){--c:#fff3bf;transition-delay:.15s}
+#miert-minket .why-us-grid .stat-card:nth-child(3){--c:#38bdf8;transition-delay:.3s}
+.js-anim #miert-minket .why-us-grid:not(.in-view) .stat-card{--peel:0px}
+@media(hover:hover){#miert-minket .why-us-grid.in-view .stat-card:hover{--peel:30px;transition-delay:0s}}
+@media(max-width:640px){
+#miert-minket .why-us-grid .stat-card{--r:56px;--peel:9px;padding:4px 6px 16px!important}
+#miert-minket .why-us-grid .stat-title{max-width:80px}
+#miert-minket .why-us-grid .stat-card::before{border-width:5px!important}
+}
+@media(prefers-reduced-motion:reduce){#miert-minket .why-us-grid .stat-card{transition:none}}
 </style>
 </head>
 <body>
@@ -3341,7 +3406,7 @@ nav.mock-bar .nav-logo::before{display:none!important}
                 <div>
                     <div class="h-badge">2027-es Nyári Tábor – Feliratkozás</div>
 <h1 class="h-headline">ÚSZÓTÁBOR GYŐRBEN – <span>2027 NYARÁN</span></h1>
-<p class="h-sub">Napközis úszótábor 6–14 éveseknek: napi úszásoktatás MÚSZ licences oktatókkal, sárkányhajózás, lovaskocsikázás és napi kétszeri étkezés – a teljesen kezdőtől a haladóig.</p>
+<p class="h-sub">Napközis tábor 6–14 éveseknek: úszás és kalandok, kezdőtől haladóig.</p>
                     <div class="hero-btn-group">
                         <a href="#jelentkezes" class="cta-btn">Feliratkozás a 2027-es táborra</a>
                         <a href="#programok" class="cta-btn cta-btn-secondary">Így telik egy hét</a>
@@ -5808,5 +5873,6 @@ safe(function(){var bar=$('nav'); if(!bar) return; bar.classList.add('mock-bar')
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
+<script>(function(){var n=document.querySelector('nav');if(!n)return;function f(){n.classList.toggle('rd-top',window.scrollY<300)}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
