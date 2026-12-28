@@ -4328,7 +4328,7 @@ Gondosan felépített, biztonságos és aktív napirendünk garantálja, hogy eg
     </div>
     <button type="button" class="tj-coupon-btn" id="tj-kupon-btn">Beváltom</button>
 </div>
-                                <p class="tj-coupon-msg" id="tj-kupon-msg" role="status">A hírlevélben kapott kódot itt tudod beváltani.</p>
+                                <p class="tj-coupon-msg" id="tj-kupon-msg" role="status">A hírlevélben vagy e-mailben kapott kódot itt tudod beváltani.</p>
                             </div>
 
                             <div class="tj-sum" id="tj-sum-1"></div>
@@ -5207,8 +5207,8 @@ footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-even
             { id: '1', nev: 'I. tábori hét',  datum: '2027. július 12–16.', status: 'green' },
             { id: '2', nev: 'II. tábori hét', datum: '2027. július 19–23.', status: 'green' }
         ],
-        arAlap: 69900,        // Ft / turnus
-        kuponKedv: 5000,      // Ft / turnus, az első gyermekre (kuponnal)
+        arAlap: 65000,        // Ft / turnus
+        kuponKedv: 3000,      // Ft / turnus; a kódos kedvezményt a szerver számolja (DD_Kedvezmenyek.gs)
         testverKedv: 3000,    // Ft / turnus, ha van testvér: minden gyermekre jár (az első gyermekre csak kupon nélkül)
         elolegOsszeg: 30000,  // Ft / gyermek, a jelentkezés után fizetendő előleg
         maxGyerek: 5,
@@ -5353,10 +5353,11 @@ footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-even
             h += '<div class="tj-s-turnus">' + k.turnusok.map(function (id) { var t = turnusById(id); return esc(t.nev + ' (' + t.datum + ')'); }).join('<br>') + '</div>';
             h += '<div class="tj-s-row"><span>' + r.n + ' × ' + ft(CFG.arAlap) + '</span><strong>' + ft(r.alap) + '</strong></div>';
             if (r.kedv) {
-                h += '<div class="tj-s-row disc"><span>' + (r.tipus === 'kupon' ? 'Kuponkedvezmény' : 'Testvérkedvezmény') + ' (' + r.n + ' × ' + ft(r.tipus === 'kupon' ? CFG.kuponKedv : CFG.testverKedv) + ')</span><strong>−' + ft(r.kedv) + '</strong></div>';
+                h += '<div class="tj-s-row disc"><span>' + (KEDV_NEV[r.tipus] || 'Kedvezmény') + ' (' + r.n + ' × ' + ft(r.kedv / r.n) + ')</span><strong>−' + ft(r.kedv) + '</strong></div>';
             }
             h += '</div>';
         });
+        if (res.megj) h += '<p class="tj-s-warn">' + esc(res.megj) + '</p>';
         h += '<div class="tj-s-totals">';
         if (res.kedv) {
             h += '<div class="tj-s-row strike"><span>Alapár összesen</span><strong>' + ft(res.alap) + '</strong></div>';
@@ -5370,8 +5371,41 @@ footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-even
         return h;
     }
 
+    var KEDV_NEV = { kupon: 'Feliratkozói kedvezmény', torzs: 'Törzskedvezmény', ajanlott: 'Ajánlói kedvezmény', testver: 'Testvérkedvezmény' };
+    var arIdozito = null;
+    function kidsJson() { return JSON.stringify(S.kids.map(function (k) { return { nev: k.nev.trim(), szul: k.szul, turnusok: k.turnusok }; })); }
+
+    // Kóddal a kedvezményt a szerver számolja: csak ő tudja, hogy törzsgyermek vagy új barát jelentkezik.
+    function arSzamol() {
+        var res = szamol(S.kids, false, CFG);
+        if (S.kupon.st !== 'ok') return res;
+        if (!S.kids.every(function (k) { return k.nev.trim() && validDate(k.szul); })) {
+            res.megj = 'A kódos kedvezmény a gyermek nevének és születési dátumának megadása után látszik.';
+        } else if (S.kupon.sig !== kidsJson()) {
+            res.megj = 'Kiszámoljuk a kedvezményt…';
+            clearTimeout(arIdozito); arIdozito = setTimeout(kerdezAr, 700);
+        } else if (!S.kupon.sz) {
+            res.megj = 'A kedvezményt most nem sikerült kiszámolni. Jelentkezéskor a szerver számolja ki, a visszaigazoló e-mailben látod.';
+        } else {
+            var sz = S.kupon.sz;
+            res.kids = sz.kids; res.alap = sz.alap; res.kedv = sz.kedv; res.vegosszeg = sz.vegosszeg; res.eloleg = sz.eloleg;
+            res.megj = sz.uzenet || '';
+        }
+        return res;
+    }
+
+    function kerdezAr() {
+        var kod = S.kupon.kod, sig = kidsJson();
+        if (S.kupon.st !== 'ok') return;
+        function kesz(sz) {
+            if (S.kupon.st !== 'ok' || S.kupon.kod !== kod) return;
+            S.kupon.sig = sig; S.kupon.sz = sz; renderSummary();
+        }
+        api('kupon', { kupon: kod, kids: sig }).then(function (r) { kesz((r && r.szamitas) || null); }).catch(function () { kesz(null); });
+    }
+
     function renderSummary() {
-        var res = szamol(S.kids, S.kupon.st === 'ok', CFG);
+        var res = arSzamol();
         var html = sumHtml(res);
         $('tj-sum-1').innerHTML = html;
         $('tj-sum-2').innerHTML = html;
@@ -5433,7 +5467,7 @@ footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-even
     }
 
     // ═══════════════════ KUPONKÓD ═══════════════════
-    var KUPON_ALAP = 'A hírlevélben kapott kódot itt tudod beváltani.';
+    var KUPON_ALAP = 'A hírlevélben vagy e-mailben kapott kódot itt tudod beváltani.';
     function renderCoupon() {
         var box = $('tj-coupon'), msg = $('tj-kupon-msg'), btn = $('tj-kupon-btn');
         box.classList.toggle('ok', S.kupon.st === 'ok');
@@ -5559,7 +5593,7 @@ footer.footer .footer-wave-photo{margin:-170px auto 40px;z-index:20;pointer-even
 
         function showSuccess(r) {
         function setTxt(id, t) { var e = $(id); if (e) e.textContent = t; }
-        var calc = szamol(S.kids, S.kupon.st === 'ok', CFG);
+        var calc = arSzamol();
         var szulo = $('tj-szulo') ? $('tj-szulo').value.trim() : '';
         var email = $('tj-email') ? $('tj-email').value.trim() : '';
         var db = (r.gyerekek && r.gyerekek.length) || S.kids.length;
